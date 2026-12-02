@@ -1,0 +1,46 @@
+.exam-review { --review-ink: #153e36; max-width: 64rem; margin: 0 auto; }
+.review-heading p, .review-topic-head p { margin-top: .45rem; font-size: 1rem; }
+.review-heading p { color: #486159; }
+.review-originals { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.review-originals a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .85rem; color: #0c5748; border: 1px solid #91b0a1; border-radius: .5rem; background: #fff; font-weight: 700; }
+.review-originals a:hover { background: #e6f1ea; }
+.review-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin: 1.5rem 0; }
+.review-menu a { display: grid; align-content: center; gap: .1rem; border-radius: .65rem; border: 1px solid #c8d8ce; padding: .65rem .95rem; background: white; line-height: 1.4; }
+.review-menu span { color: #526b60; font-size: .875rem; }
+.review-menu strong { color: var(--review-ink); font-size: 1rem; }
+.review-menu a:hover { border-color: var(--green); }
+.review-menu [aria-current="page"] { border-color: var(--green); background: #e3f0e8; box-shadow: inset .25rem 0 var(--green); }
+.review-topic-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(10rem,32%); gap: 1.5rem; align-items: center; padding: 1.3rem 1.6rem; background: #eaf2ec; border-radius: .85rem .85rem 0 0; border: 1px solid var(--line); }
+.review-topic-head .review-number { margin: 0 0 .15rem; font-size: .9rem; font-weight: 700; color: var(--green); }
+.review-topic-head h2 { font-size: clamp(1.3rem, 2.8vw, 1.65rem); line-height: 1.4; }
+.review-topic-head figure { margin: 0; }
+.review-topic-head img { display: block; width: 100%; height: auto; max-height: 10rem; object-fit: contain; }
+.review-questions { list-style: none; margin: 0; padding: 0 1.6rem; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 .85rem .85rem; background: white; }
+.review-question { padding: 1.1rem 0; }
+.review-question + .review-question { border-top: 1px solid var(--line); }
+.review-question h3 { display: flex; align-items: baseline; gap: .55rem; margin-bottom: .35rem; font-size: 1.08rem; }
+.review-question h3 > span { white-space: nowrap; color: var(--green); font-variant-numeric: tabular-nums; }
+.review-question p { max-width: 47em; font-size: 1rem; line-height: 1.85; }
+.review-question .review-formula { margin: .6rem 0 0; padding: .5rem .75rem; border-left: 3px solid #699885; background: #f3f7f3; color: var(--review-ink); font-family: Cambria, "Yu Gothic", Meiryo, serif; font-size: 1.08rem; overflow-wrap: anywhere; }
+.review-answer { margin-top: .65rem; }
+.review-answer summary { width: fit-content; color: var(--green); cursor: pointer; padding: .45rem .1rem; font-weight: 700; }
+.review-answer > p:last-child { margin: .45rem 0; }
+.review-example { margin-top: 1rem; padding: 1rem 1.3rem; border: 1px solid #cbbf96; border-radius: .75rem; background: #fbf8ef; }
+.review-example h3 { color: #665019; margin-bottom: .3rem; }
+.review-example p { font-size: 1rem; line-height: 1.85; }
+.review-footer, .review-footer div { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.review-footer { margin: 1.4rem 0; justify-content: space-between; }
+.review-footer a { padding: .45rem 0; text-decoration: underline; text-underline-offset: .2em; color: var(--green); }
+@media screen and (max-width: 700px), screen and (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .sidebar nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .review-menu { gap: .45rem; margin: 1rem 0; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .review-menu a { padding: .55rem .65rem; }
+  .review-menu strong { font-size: .94rem; }
+  .review-topic-head { padding: 1rem; grid-template-columns: minmax(0,1fr); gap: .65rem; }
+  .review-topic-head img { max-height: 8.5rem; }
+  .review-questions { padding: 0 1rem; }
+}
+@media screen and (max-width: 420px) {
+  .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main [id], #assigned-problems { scroll-margin-top: calc(11rem + env(safe-area-inset-top, 0px)); }
+}
