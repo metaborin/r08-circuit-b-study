@@ -1,0 +1,11 @@
+.workspace .topbar { display: flex; }
+.topbar .exam-switch { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-size: .9rem; font-weight: 700; }
+.exam-switch a, .exam-switch [aria-current] { padding: .5rem .68rem; border-radius: .5rem; white-space: nowrap; }
+.exam-switch a { text-decoration: underline; text-underline-offset: .2em; color: #10574d; }
+.exam-switch a:focus-visible { outline: 3px solid #b85b12; outline-offset: 2px; }
+.exam-switch [aria-current] { background: #dcefe6; color: #104e45; }
+@media(max-width: 44rem) {
+  .workspace .topbar { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; min-height: 2.85rem; height: auto; }
+  .topbar .exam-switch { margin-left: auto; font-size: .84rem; gap: .1rem; }
+  .exam-switch a, .exam-switch [aria-current] { padding: .48rem .35rem; }
+}
