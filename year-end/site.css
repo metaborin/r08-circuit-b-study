@@ -28,14 +28,11 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .skip:focus { top: .5rem; }
 .shell { width: min(71rem, calc(100% - 4rem)); margin-inline: auto; }
 .masthead { background: white; border-bottom: 1px solid var(--line); }
-.masthead .shell { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.masthead .shell { min-height: 5rem; padding-block: .65rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { color: var(--ink); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: .65rem; white-space: nowrap; }
 .brand img { width: 2.2rem; height: 2.2rem; }
 .brand small { font-size: .88rem; margin-left: .5rem; color: var(--muted); font-weight: 600; }
-.terms { display: inline-flex; align-items: center; padding: .22rem; border-radius: .7rem; background: #edf3f0; gap: .12rem; }
-.terms a { padding: .51rem .86rem; color: var(--muted); border-radius: .52rem; text-decoration: none; font-size: .92rem; font-weight: 700; }
-.terms [aria-current] { background: #fff; color: var(--deep); box-shadow: 0 1px 4px #183b3226; }
-.terms a:hover, .back-link:hover { text-decoration: underline; }
+.back-link:hover { text-decoration: underline; }
 .hero { margin: 1.9rem auto 2.35rem; border: 1px solid #c9dfd7; border-radius: 1.1rem; padding: clamp(1.35rem, 3.5vw, 2.7rem);
   display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(1.2rem, 4vw, 4rem); background: #eaf4ef; }
 .context, .section-meta, .unit-meta, .guide-caption, .viewer-meta { font-size: .89rem; font-weight: 700; }
@@ -44,6 +41,13 @@ h1 { font-size: clamp(2.2rem, 4.5vw, 3.7rem); line-height: 1.2; letter-spacing: 
 .hero h1 { margin: .6rem 0 .7rem; }
 .chapter-title { font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 700; }
 .range { margin-top: .6rem; display: inline-flex; align-items: baseline; gap: .6rem; font-size: 1rem; }
+.start-study { margin-top: 1.05rem; }
+.start-study a {
+  display: inline-flex; min-height: 2.8rem; padding: .55rem 1rem; align-items: center; gap: .85rem;
+  background: var(--deep); border-radius: .5rem; color: white; font-weight: 700; text-decoration: none;
+}
+.start-study a:hover { background: #083e39; text-decoration: underline; }
+.contents { scroll-margin-top: 1rem; }
 .range strong { font-variant-numeric: tabular-nums; font-size: 1.35rem; color: var(--deep); }
 .guide { display: block; background: white; border: 1px solid #bfd5cd; overflow: hidden; border-radius: .72rem; color: var(--ink); text-decoration: none; box-shadow: 0 5px 14px #173c2f10; }
 .guide:hover { border-color: var(--accent); }
@@ -83,6 +87,8 @@ h1 { font-size: clamp(2.2rem, 4.5vw, 3.7rem); line-height: 1.2; letter-spacing: 
 .review-note { margin: .8rem .2rem 0; font-size: .96rem; }
 .archive-strip { padding: 1rem 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: .7rem; margin-bottom: 2.4rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem 1.2rem; }
 .archive-strip p { color: var(--muted); font-size: .94rem; }
+.archive-strip nav { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; }
+.archive-strip nav a { min-height: 2.75rem; display: inline-flex; align-items: center; }
 .archive-strip strong { color: var(--ink); display: block; }
 .archive-strip a, .back-link { font-weight: 700; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
@@ -119,7 +125,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .shell { width: calc(100% - 2rem); }
   .masthead .shell { min-height: auto; padding-block: .7rem; flex-wrap: wrap; gap: .5rem; }
   .brand img { width: 1.65rem; height: 1.65rem; }
-  .terms a { padding: .52rem .58rem; font-size: .86rem; }
   .hero { grid-template-columns: 1fr; margin-block: 1rem 1.6rem; gap: 1rem; }
   .hero h1 { margin-block: .35rem; }
   .guide { max-width: 28rem; }
@@ -132,15 +137,13 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 26rem) {
   .brand small { margin-left: .28rem; }
   .masthead .shell { align-items: flex-start; flex-direction: column; }
-  .terms { width: 100%; }
-  .terms a { flex: 1; text-align: center; }
   .hero { padding: 1rem; }
   .guide-caption { padding-inline: .62rem; }
   .pager { gap: .35rem; }
   .pager button, .pager select { padding-inline: .55rem; }
 }
 @media print {
-  .masthead, footer, .contents, .actions, .guide, .archive-strip, .pager, .viewer-links, dialog { display: none; }
+  .masthead, footer, .start-study, .contents, .actions, .guide, .archive-strip, .pager, .viewer-links, dialog { display: none; }
   .hero { display: block; padding: 0; background: none; border: none; }
   .unit-list { break-inside: auto; }
   .unit { break-inside: avoid; }

@@ -1,11 +1,35 @@
-.workspace .topbar { display: flex; }
-.topbar .exam-switch { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-size: .9rem; font-weight: 700; }
-.exam-switch a, .exam-switch [aria-current] { padding: .5rem .68rem; border-radius: .5rem; white-space: nowrap; }
-.exam-switch a { text-decoration: underline; text-underline-offset: .2em; color: #10574d; }
-.exam-switch a:focus-visible { outline: 3px solid #b85b12; outline-offset: 2px; }
-.exam-switch [aria-current] { background: #dcefe6; color: #104e45; }
-@media(max-width: 44rem) {
-  .workspace .topbar { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; min-height: 2.85rem; height: auto; }
-  .topbar .exam-switch { margin-left: auto; font-size: .84rem; gap: .1rem; }
-  .exam-switch a, .exam-switch [aria-current] { padding: .48rem .35rem; }
+.archive-bar {
+  margin-inline-start: var(--sidebar-width, 236px);
+  border-bottom: 1px solid #d3dfd8;
+  background: #fff;
 }
+.archive-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .6rem clamp(1rem, 2.8vw, 2.3rem);
+}
+.archive-bar #breadcrumb { color: #4e625b; font-size: .93rem; font-weight: 600; }
+.archive-notebook {
+  margin-block: .8rem 1.2rem;
+  padding: .15rem .85rem;
+  border: 1px solid #d5dcd6;
+  border-radius: .45rem;
+  background: #fff;
+}
+.archive-notebook summary {
+  width: fit-content;
+  padding-block: .63rem;
+  color: #48574e;
+  cursor: pointer;
+  font-weight: 600;
+}
+.archive-notebook summary:focus-visible { outline: 3px solid #a64e0e; outline-offset: 2px; }
+.archive-notebook[open] { padding-bottom: .7rem; }
+@media screen and (max-width: 700px), screen and (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .archive-bar-inner { padding: .55rem max(.75rem, env(safe-area-inset-right)) .55rem max(.75rem, env(safe-area-inset-left)); }
+  .archive-bar #breadcrumb { display: none; }
+  .archive-bar .period-switch { width: 100%; }
+}
+@media print { .archive-bar { display: none; } }

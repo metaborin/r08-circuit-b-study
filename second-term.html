@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#12685a">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="電気回路Bの2学期期末テストに向けて、コンデンサと電流・磁界を学ぶ学習室。テスト範囲・指定問題を確認し、授業の動画・スライドと回路・磁界の図で復習できます。">
-  <title>電気回路B | 2学期期末 学習室</title>
+  <meta name="description" content="返却済みの2学期期末テストの問題・模範解答・解説を確認し、コンデンサと電流・磁界を復習できます。">
+  <title>2学期期末テストの復習（返却済み）| 電気回路B</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261107-clickplay1">
   <link rel="stylesheet" href="visual.css?v=20261111-study1">
@@ -18,16 +18,31 @@
   <script src="usage-config.js?v=20261118-usage1" defer></script>
   <script src="usage.js?v=20261118-usage1" defer></script>
   <script src="review.js?v=20261202-review1" defer></script>
-  <script src="app.js?v=20261206-periods1" defer></script>
-  <link rel="stylesheet" href="year-end/archive-nav.css?v=1">
+  <script src="app.js?v=20261206-periods2" defer></script>
+  <link rel="stylesheet" href="year-end/archive-nav.css?v=2">
+  <link rel="stylesheet" href="year-end/exam-nav.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
+<header class="archive-bar"><div class="archive-bar-inner">
+  <span id="breadcrumb">復習ホーム</span>
+  <nav class="period-switch" aria-labelledby="period-title">
+    <span class="period-caption" id="period-title">テストの切り替え</span>
+    <a class="period-choice period-next" href="index.html" aria-label="学年末テストの範囲と教材へ">
+      <span class="period-meta">次のテスト</span>
+      <strong class="period-name">学年末テスト<i class="period-arrow" aria-hidden="true"></i></strong>
+    </a>
+    <span class="period-choice period-past" aria-current="page">
+      <span class="period-meta">返却済み<span class="period-current">表示中</span></span>
+      <strong class="period-name">2学期期末テスト</strong>
+    </span>
+  </nav>
+</div></header>
 <aside class="sidebar">
-  <div class="sidebar-brand-row"><a class="brand" href="#home" aria-label="電気回路B 学習室 ホーム"><span class="brand-symbol">∥</span><span>電気回路B<small>LEARNING ROOM</small></span></a><button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="supplemental-navigation">その他 <span aria-hidden="true">⌄</span></button></div>
-  <div class="course-label">令和8年度 · 高校1年 · 2学期期末</div>
+  <div class="sidebar-brand-row"><a class="brand" href="#home" aria-label="2学期期末テストの復習ホーム"><span class="brand-symbol">∥</span><span>2学期期末の復習<small>電気回路B 学習室</small></span></a><button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="supplemental-navigation">その他 <span aria-hidden="true">⌄</span></button></div>
+  <div class="course-label">令和8年度 · 2学期期末 · 返却済み</div>
   <nav aria-label="メインメニュー">
-    <a class="nav-primary" href="#home" data-nav="home"><span aria-hidden="true">⌂</span>学習ホーム</a>
+    <a class="nav-primary" href="#home" data-nav="home"><span aria-hidden="true">⌂</span>復習ホーム</a>
     <a class="nav-primary" href="#scope" data-nav="scope"><span aria-hidden="true">▦</span>テスト範囲</a>
     <a class="nav-primary" href="#resources" data-nav="resources"><span aria-hidden="true">▶</span>授業教材</a>
     <a class="nav-primary" href="#exam-review" data-nav="exam-review"><span aria-hidden="true">▤</span>テストの解説</a>
@@ -39,12 +54,11 @@
     </div>
   </nav>
   <div class="side-progress"><p>補助学習の記録</p><div class="progress-track"><i id="sidebar-progress"></i></div><small id="sidebar-progress-text">0 / 8 単元 学習済み</small></div>
-  <div class="side-bottom"><span class="status-dot"></span>2学期期末テスト対策<br><small>記録はこのブラウザに保存されます</small></div>
+  <div class="side-bottom"><span class="status-dot"></span>返却済みの2学期期末テスト<br><small>記録はこのブラウザに保存されます</small></div>
 </aside>
 <div class="workspace">
-  <header class="topbar"><span id="breadcrumb">学習ホーム</span><nav class="exam-switch" aria-label="テストを切り替える"><a href="./">学年末テスト</a><span aria-current="page">2学期期末テスト</span></nav></header>
   <main id="main" tabindex="-1"></main>
-  <footer>R08 電気回路B <small id="usage-notice" hidden>教材改善のため、ページの閲覧・スライドの表示・動画の再生回数を、氏名を記録せず集計します。</small><a href="#scope">テスト範囲・指定問題</a></footer>
+  <footer>R08 電気回路B <small id="usage-notice" hidden>教材改善のため、ページの閲覧・スライドの表示・動画の再生回数を、氏名を記録せず集計します。</small><a href="index.html">学年末テストの範囲と教材へ →</a></footer>
 </div>
 <dialog id="resource-dialog" aria-labelledby="resource-title"><div class="dialog-head"><div><small>授業教材</small><h2 id="resource-title"></h2></div><button class="icon-button" id="close-resource" aria-label="教材を閉じる">×</button></div><div id="resource-body"></div><div class="dialog-foot"><a id="resource-direct" class="button secondary" target="_blank" rel="noopener">別タブで開く ↗</a><a id="resource-download" class="text-link" download>ダウンロード ↓</a><a id="resource-original" class="text-link" download hidden>PowerPointをダウンロード ↓</a></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
