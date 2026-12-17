@@ -13,6 +13,16 @@
   const legacy = desk.dataset.legacy.split(',').map(Number);
   const portrait = matchMedia('(max-width:720px) and (orientation:portrait)');
   let current = 0;
+  for(const p of desk.querySelectorAll('.paper .topline p')){
+    if(p.children.length)continue;
+    p.replaceChildren(...p.textContent.split(/(　+)/).map(word=>{
+      if(!word.trim())return word;
+      const part=document.createElement('i');
+      part.style.fontStyle='normal';
+      part.textContent=word;
+      return part;
+    }));
+  }
   const full = () => document.fullscreenElement === desk || desk.classList.contains('wide');
   function display(number, write, scroll) {
     current = Math.max(1,Math.min(pages.length,number||1));
@@ -99,7 +109,7 @@
   stack.addEventListener('touchend',e=>{
     if(!swipe)return;
     const start=swipe;swipe=null;
-    if(e.touches.length||!getSelection().isCollapsed||Date.now()-start.time>850)return;
+    if(e.touches.length||window.visualViewport?.scale>1.03||!getSelection().isCollapsed||Date.now()-start.time>850)return;
     const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
     if(Math.abs(dx)>56&&Math.abs(dx)>1.85*Math.abs(dy))display(current+(dx<0?1:-1),true,true);
   },{passive:true});

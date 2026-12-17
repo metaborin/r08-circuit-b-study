@@ -245,3 +245,43 @@ body:has(#desk.wide){overflow:hidden}
 @media screen and (max-height:560px) and (orientation:landscape){
  #desk:is(:fullscreen,.wide) .pager{gap:5px}
 }
+
+/* Navigation remains usable on narrow screens and on a projector. */
+#desk .pager :is(a,button){min-height:42px}
+#desk .pager .num-needed{background:var(--wash)}
+#desk .pager .num-needed:hover{background:var(--mint)}
+@media screen and (max-width:910px){
+ .pager .page-picker{flex:1;gap:6px;font-size:.89rem}
+ .pager :is(button,a){margin:0}
+}
+@media screen and (max-width:700px){
+ .pager .page-picker{max-width:108px;padding-inline:6px 20px;font-size:.9rem}
+ .pager .page-picker span{display:none}
+ .pager .page-picker:after{right:8px}
+ #desk .pager{gap:clamp(3px,1.1vw,7px);padding-inline:5px}
+ #desk .pager .num-needed,#desk .pager .contents{font-size:.88rem;padding-inline:6px}
+ #desk .pager button{min-width:42px}
+ #desk .pager button[data-previous]{margin-right:auto}
+ #desk .pager button[data-next]{margin-left:auto}
+ #desk .pager button[data-next],#desk .pager button[data-previous]{width:clamp(42px,11vw,70px)}
+ .subnav a,.subnav button{min-height:40px}
+}
+@media screen and (max-width:376px){
+ #desk .pager{padding-inline:4px;gap:3px}
+ #desk .pager button,#desk .pager button[data-previous],#desk .pager button[data-next]{min-width:35px;width:35px}
+ #desk .pager .num-needed,#desk .pager .contents{font-size:.84rem;padding-inline:3px}
+ .pager .page-picker{font-size:.83rem;padding-inline:4px 17px}
+ .pager .page-picker:after{right:6px}
+}
+@media screen and (max-width:720px) and (orientation:portrait){
+ #desk:not(.wide):not(:fullscreen) .paper .topline{align-self:stretch;align-items:center;gap:10px;font-size:.835rem;line-height:1.55}
+ #desk:not(.wide):not(:fullscreen) .topline span{display:inline-flex;padding:4px 8px;border-radius:6px;background:var(--wash);line-height:1.4}
+ #desk:not(.wide):not(:fullscreen) .prompt .topline span{background:#fff2e2}
+ #desk:not(.wide):not(:fullscreen) .paper .topline p{text-wrap:pretty;word-break:auto-phrase}
+ #desk:not(.wide):not(:fullscreen) .topline p i{display:inline-block;font-style:normal;max-width:100%}
+ #desk:not(.wide):not(:fullscreen) .paper>h2{text-wrap:balance;word-break:auto-phrase}
+ #desk:not(.wide):not(:fullscreen) .formula p{font-variant-numeric:tabular-nums;text-wrap:balance}
+ #desk:not(.wide):not(:fullscreen) .paper .tip{line-height:1.77}
+ #desk:not(.wide):not(:fullscreen) .pager{box-shadow:0 -5px 12px #112e3e08}
+ #desk:not(.wide):not(:fullscreen) .paper a{scroll-margin-block:18px 78px}
+}

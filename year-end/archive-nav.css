@@ -33,3 +33,19 @@
   .archive-bar .period-switch { width: 100%; }
 }
 @media print { .archive-bar { display: none; } }
+
+@media screen and (min-width:701px){
+ .sidebar .brand{font-size:17px;gap:8px}
+ .sidebar .brand-symbol{width:36px;height:36px}
+ .sidebar .brand small{line-height:1.65}
+ .sidebar .course-label{word-break:keep-all}
+ .sidebar .side-bottom small{word-break:auto-phrase}
+}
+@media screen and (min-width:701px) and (max-width:1090px){
+ .sidebar .brand{font-size:15px}
+ .sidebar .brand-symbol{width:30px;height:30px}
+}
+@media screen and (max-width:700px){
+ .sidebar nav>a.nav-primary{font-size:14px;min-height:44px}
+ #main h1,#main h2,#main h3{word-break:auto-phrase}
+}

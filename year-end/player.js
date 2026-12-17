@@ -78,7 +78,7 @@
     slides.href='slides/'+lesson.slides+'-previous.html';
     slides.querySelector('span').textContent='旧版スライド '+lesson.priorPages+'枚';
  }
- if(lesson.priorPages||id==='unit-summary'){
+ if(lesson.slides||id==='unit-summary'){
    const compact=matchMedia('(max-width:920px)');
    const links=document.querySelector('.lesson-links'),layout=document.querySelector('.layout');
    const placeLinks=()=>{
@@ -154,6 +154,7 @@
  el('duration').textContent=fmt(Math.round(dur));seek.max=dur;
  v.setAttribute('aria-label',lesson.title+'の動画、'+entry);
  v.poster='covers/'+(exercise?'ex-':old?'legacy-':'new-')+id+(exercise?'':'-title')+'.webp';
+ let paintCaption=()=>{};
  const hasTranscript=!old;
  el('transcript').hidden=!hasTranscript;
  const vtt='lessons/'+id+'.vtt?v='+rec.hash;
@@ -161,6 +162,53 @@
    el('vtt').href=vtt;
    const track=document.createElement('track');
    track.kind='captions';track.label='日本語';track.srclang='ja';track.src=vtt;v.append(track);
+   const toggle=el('largeText'),panel=el('spoken'),who=panel.querySelector('b'),line=panel.querySelector('span');
+   const narrow=matchMedia('(max-width:700px)');
+   const native=track.track;
+   let timer;
+   function render(name,text){
+     if(!toggle.checked||!text){panel.hidden=true;return}
+     who.textContent=name;
+     who.classList.toggle('student',name==='生徒');
+     line.textContent=text;
+     panel.hidden=false;
+   }
+   function caption(){
+     clearTimeout(timer);
+     if(!toggle.checked||v.error||v.ended){panel.hidden=true;return}
+     if(held>=0){
+       const [at,title,start]=stops[held];
+       const prompt=Array.from(native.cues||[]).find(c=>c.startTime>=start-.12 && c.startTime<=at+.02);
+       render('発問',prompt?.text.replace(/^[^　]+　/,'').replace(/\r?\n/g,'')||title);
+       return;
+     }
+     const cue=native.activeCues?.[0];
+     if(cue && !v.seeking && v.currentTime>=cue.startTime && v.currentTime<cue.endTime){
+       const [name,...text]=cue.text.replace(/\r?\n/g,'').split('　');
+       render(name,text.join('　'));
+     }else{
+       timer=setTimeout(()=>{panel.hidden=true},150);
+     }
+   }
+   function apply(){
+     toggle.checked=get('largeText')===null?narrow.matches:get('largeText')==='yes';
+     if(toggle.checked) native.mode='hidden';
+     caption();
+   }
+   el('captionOption').hidden=false;
+   toggle.addEventListener('change',()=>{put('largeText',toggle.checked?'yes':'no');if(toggle.checked)native.mode='hidden';caption()});
+   narrow.addEventListener('change',apply);
+   native.addEventListener('cuechange',caption);
+   track.addEventListener('load',caption);
+   track.addEventListener('error',()=>{
+     panel.hidden=true;toggle.disabled=true;
+     el('captionOption').querySelector('span').textContent='字幕を取得できません';
+   });
+   v.addEventListener('seeking',()=>{clearTimeout(timer);panel.hidden=true});
+   for(const event of ['seeked','play','pause','ended','error'])v.addEventListener(event,caption);
+   paintCaption=caption;
+   apply();
+
  }
  const storageKey=old?'auto-old':'auto';
  el('auto').checked=get(storageKey)==='yes';
@@ -182,11 +230,16 @@
    const active=questions?qBtns[selected]:chapterBtns[lastChapter];if(active)reveal(active);
  }
  el('toc').onclick=()=>pane(false);el('questions').onclick=()=>pane(true);
+ function revealVideo(){
+   if(area.classList.contains('wide'))return;
+   const rect=area.getBoundingClientRect();
+   if(rect.top<0||rect.bottom>innerHeight)area.scrollIntoView({block:'start'});
+ }
  function listBtn(container,at,title,click){
    const b=document.createElement('button'); b.type='button';
    const tag=document.createElement('time');tag.textContent=fmt(at);
    const text=document.createElement('span');text.textContent=title;
-   b.append(tag,text);b.addEventListener('click',click);
+   b.append(tag,text);b.addEventListener('click',()=>{click();revealVideo()});
    el(container).append(b);return b;
  }
  function mark(at,question){
@@ -263,9 +316,9 @@
    el('bigPlay').hidden=on||!!v.error||held>=0||(!v.ended&&playingStarted)||v.currentTime>0&&!v.ended;
    wake();
  }
- function resetHold(){held=-1;el('hold').hidden=true}
+ function resetHold(){held=-1;el('hold').hidden=true;paintCaption()}
  function showHold(i){
-   held=i;el('hold').hidden=false;
+   held=i;el('hold').hidden=false;paintCaption();
    el('hold').querySelector('span').textContent=old?'目次の区切りです':'考える時間です';
    el('cont').lastChild.textContent=old?'続きへ':'解説へ';playState();
  }
@@ -410,7 +463,7 @@
          const time=document.createElement('time');time.textContent=fmt(at);
          const who=document.createElement('b');who.textContent=name;if(name==='生徒')who.className='student';
          const text=document.createElement('span');text.textContent=speech.join('　');
-         btn.append(time,who,text);btn.onclick=()=>go(at,'play');parent.append(btn);captionRows.push({btn,at});
+         btn.append(time,who,text);btn.onclick=()=>{go(at,'play');revealVideo()};parent.append(btn);captionRows.push({btn,at});
        }
       }catch{parent.textContent='字幕の一覧を表示できませんでした。映像内にも字幕があります。';return}
    }

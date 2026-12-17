@@ -60,3 +60,48 @@ body:has(#desk.wide){overflow:hidden}
  .slide-frame,.slide-frame[hidden]{display:block!important;break-after:page;border:none}
  .touch-index{display:none!important}
 }
+
+/* Shared by current exercise slides and archived image decks. */
+#desk .pager .page-picker{flex-basis:35rem}
+.slide-frame img[aria-busy=true]{background:linear-gradient(110deg,#ecf4f3,white,#f5f9f7);color:transparent}
+.slide-frame:has(img[aria-busy=true]) .slide-surface:before{content:"図を読み込んでいます…";position:absolute;top:45%;width:100%;text-align:center;color:var(--muted);font-weight:600}
+#desk .retry-image{display:block;padding:10px 14px;margin:0 auto;color:var(--green);background:var(--mint);border-radius:8px;font-weight:700}
+.read-slide{margin:14px auto 8px;max-width:780px;padding:12px 20px;background:var(--soft);border-radius:9px}
+.read-slide summary{font-weight:680;color:var(--green);cursor:pointer}
+.read-slide p{line-height:1.65;margin-top:8px;overflow-wrap:anywhere}
+.read-slide p:first-child{font-weight:700}
+.read-slide p.equation{font-family:Meiryo,"Hiragino Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:600;color:#173b53}
+.read-slide p.hint-line{margin-top:14px;padding-top:10px;border-top:1px solid #b7d8ce;color:var(--deep)}
+.read-slide p strong{display:block;color:var(--muted);font-size:.84rem;margin-bottom:3px}
+@media screen and (max-width:760px){
+ :is(.viewer,.section-viewer) #desk:not(.wide):not(:fullscreen) .pager{display:flex;gap:7px;width:100%;flex-wrap:nowrap}
+ #desk .pager button{font-size:.91rem;padding-inline:12px;min-height:44px}
+ #desk .pager .page-picker{flex:1;font-size:.91rem}
+ .viewer{display:flex;flex-direction:column}
+ .viewer-links{order:1;margin-top:12px;padding-top:9px}
+ .viewer details.read-slide{width:100%;padding:0 15px 13px;margin:14px 0 0;line-height:1.65}
+ .viewer details.read-slide summary{min-height:46px;font-size:.93rem;padding:11px 0}
+ .viewer details.read-slide:not([open]){padding-bottom:0}
+ .viewer details.read-slide[open] summary{border-bottom:1px solid #bfdad2}
+ .viewer details.read-slide p{font-size:1rem;margin-top:6px;line-height:1.63}
+ .viewer details.read-slide p:first-child{font-size:1.05rem;padding-block:5px 3px}
+ .viewer details.read-slide p.hint-line{font-size:.93rem;margin-top:12px}
+ .viewer details.read-slide p.equation{font-size:1.03rem}
+ .sheet-heading .to-movie{min-height:43px}
+ #desk .touch-index nav a{line-height:1.55;padding-block:12px}
+}
+@media screen and (max-width:640px){
+ #desk .page-picker span{display:none}
+ #desk .pager .page-picker{padding-inline:5px 19px;flex:0 1 116px}
+ #desk .pager button{flex:1;padding-inline:4px;white-space:nowrap}
+ #desk:is(:fullscreen,.wide) .pager .page-picker{display:none}
+ #desk:is(:fullscreen,.wide) .pager button{flex:1;max-width:160px}
+}
+@media screen and (max-width:370px){
+ #desk .pager button{font-size:.825rem}
+ #desk .pager .page-picker{font-size:.84rem;flex-basis:82px}
+}
+@media print{
+ .read-slide,.retry-image{display:none!important}
+ .slide-frame img[aria-busy=true]{color:inherit;background:white}
+}

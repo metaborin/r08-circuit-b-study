@@ -4,19 +4,11 @@
   const entries=[...document.querySelectorAll('article.unit')];
   const navs=[...document.querySelectorAll('.tools nav a')];
   const input=document.getElementById('q'),reset=document.getElementById('reset'),result=document.getElementById('result');
-  const normalize=s=>s.normalize('NFKC').toLowerCase()
-    .replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
-    .replace(/モータ(?!ー)/g,'モーター').replace(/\b(p)\s*\.?\s*(\d{3})/g,' $2 ')
-    .replace(/第\s*(\d+)\s*節/g,' 第$1節 ').replace(/([問元題])\s+(\d)/g,'$1$2')
-    .replace(/(例題|問|単元)(\d+)/g,' $1$2 ').replace(/[・、,]/g,' ').replace(/\s+/g,' ').trim();
+  const normalize=window.Textbook.normalize;
   const sources=entries.map(row=>normalize(row.dataset.find));
   const indexes=entries.map(row=>{
     const details=row.querySelector('details.problems'),buttons=[...details.querySelectorAll('a')];
-    const sec='第'+row.closest('section').id.slice(1)+'節';
-    const id=row.querySelector('.numbers b').textContent;
-    const numbers=buttons.map(a=>a.querySelector('b').textContent);
-    const pages=buttons.map(a=>a.querySelector('small').textContent.slice(2));
-    return {details,buttons,numbers,pages,texts:buttons.map(a=>normalize([sec,id,...[...a.children].slice(0,4).map(c=>c.textContent),a.dataset.text].join(' ')))};
+    return {details,buttons};
   });
   const test=(field,term)=>/^(?:問|例題|単元|節末問題)?[0-9]+$/.test(term)
     ?new RegExp('(?:^|[^0-9])'+term+'(?![0-9])').test(field):field.includes(term);
@@ -24,14 +16,16 @@
     const search=normalize(input.value),terms=search.split(' ').filter(Boolean);
     const focus=terms.some(t=>/^(?:問|例題)\d+$|^\d{3}$|^補充$|^発展$|^授業$/.test(t));
     const exact=terms.some(t=>/^(?:問|例題)\d+$/.test(t));
+    const hits=new Set(window.Textbook.find(input.value).map(r=>'unit-'+r.unit+'#page-'+r.slide));
+    const grouped=location.hash==='#problems' && initial===input.value;
     let n=0,shown=0;
     entries.forEach((row,i)=>{
-      const {details,buttons,texts,numbers,pages}=indexes[i];
-      const ok=texts.map((field,j)=>terms.every(t=>/^(?:問|例題)\d+$/.test(t)?numbers[j]===t:/^\d{3}$/.test(t)?pages[j]===t:test(field,t)));
+      const {details,buttons}=indexes[i];
+      const ok=buttons.map(a=>hits.has(row.id+a.hash));
       const found=ok.filter(Boolean).length;
-      const hit=(exact?found>0:terms.every(t=>test(sources[i],t))||found>0);
+      const hit=(exact||grouped?found>0:terms.every(t=>test(sources[i],t))||found>0);
       row.hidden=!hit;if(hit)n++;
-      const showing=search&&hit&&found>0&&(focus||found<buttons.length);
+      const showing=search&&hit&&found>0&&(focus||grouped||found<buttons.length);
       details.open=!!showing;
       row.classList.toggle('matching',!!showing);
       details.querySelector('summary').textContent=showing?'該当する例題・問（'+found+'題）':'問題番号と内容を見る（全'+buttons.length+'題）';
@@ -49,8 +43,13 @@
       if(a.hash==='#'+active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     }
   }
-  function clear(){input.value='';filter()}
-  input.addEventListener('input',filter);
+  function clear(){input.value='';filter();remember()}
+  const initial=new URLSearchParams(location.search).get('q');
+  input.value=history.state?.studySearch ?? initial ?? input.value;
+  function remember(){
+    try{history.replaceState({...history.state,studySearch:input.value},'')}catch{}
+  }
+  input.addEventListener('input',()=>{filter();remember()});
   input.addEventListener('keydown',e=>{
     if(e.key==='Escape')clear();
     if(e.key==='Enter'&&!e.isComposing){

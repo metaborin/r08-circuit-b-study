@@ -192,3 +192,16 @@ h1 span{color:var(--green);font-size:.5em;display:inline-block;vertical-align:mi
  .problems strong{grid-area:go;align-self:center}
  .unit .problems{font-size:.83rem}
 }
+
+#problems{scroll-margin-top:12px}
+#reset{min-height:40px}
+@media(max-width:820px){
+ .tools .finder input{font-size:1rem}
+ .problems summary{min-height:40px;line-height:1.65;padding-block:9px}
+ .unit .entry a,.resources>div a{min-height:38px}
+ .unit .entry a{display:inline-flex;align-items:center}
+ .unit .numbers,.unit .entry a,.unit .problems summary,.intro p{font-size:.86rem}
+ .unit .info>p,.unit .problems a span{font-size:.92rem}
+ .unit .info h3{font-size:1.09rem}
+ .unit .problems a{min-height:48px}
+}

@@ -50,3 +50,99 @@
  .lesson .calculation-links .ico{width:.84em}
  .lesson .actions .sheets{font-size:.81rem}
 }
+
+/* Single landing page for the textbook and end-of-section exercises. */
+#practice-all small{display:block;margin-top:2px;font-size:.86rem;font-weight:550}
+#practice-all .all-ex small{color:#e6eff2}
+#practice-all .all-ex em{display:none;font-style:normal}
+#practice-all>div a{flex-wrap:wrap;gap:0 6px}
+#practice-all>div .ico{display:none}
+#year-end-materials:focus-visible{outline:0}
+#year-end-materials:focus-visible h2#contents-title{text-decoration:underline;text-underline-offset:5px}
+.actions a.sheets{border:1px solid #8bbfb3;min-height:39px}
+.actions{gap:5px}
+.lesson .calculation-links a{min-height:36px}
+.results{margin-bottom:12px;line-height:1.5}
+#reset,.match-heading a{display:inline-flex;align-items:center;min-height:38px}
+.match-heading{padding:0 0 6px;flex-wrap:wrap;gap:2px 10px}
+:is(#textbook,#matches) li>a:not(:first-child){justify-content:center;background:var(--soft);min-height:42px;min-width:68px}
+:is(#textbook,#matches) li>a:nth-child(2){color:white;background:var(--green)}
+:is(#textbook,#matches) li>a:nth-child(2):hover{background:var(--deep)}
+:is(#textbook,#matches) li>a:not(:first-child):hover{text-decoration:underline;text-underline-offset:4px}
+#textbook li>a:nth-child(3){background:var(--mint)}
+#textbook li>a:first-child span,#matches li>a:first-child span{line-height:1.55}
+@media(max-width:1195px){
+ #practice-all>div a{flex-direction:column;gap:0}
+}
+@media(max-width:1090px){
+ #practice-all>div a{flex-direction:row;gap:6px}
+}
+@media(max-width:900px){
+ #practice-all+.last-view[hidden]+.library{margin-top:19px}
+ .library.filtering .topics{display:none}
+ .library.filtering .lessons{margin-top:12px}
+ .finder .find-box input{font-size:1rem}
+ .finder{display:contents}
+ .search-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:8px 0 10px;background:white}
+ .library .topics{margin-top:3px}
+ .library{scroll-margin-top:3px}
+}
+@media(max-width:700px){
+ .actions a.sheets{min-height:43px;border-color:#8bbfb3}
+ .lesson .actions a{min-height:43px}
+ .lead h1{font-size:clamp(1.25rem,5.85vw,1.86rem)}
+ .topics a b,.lesson .info p{font-size:.88rem}
+ .topics a span,.lesson .meta{font-size:.819rem}
+ .lesson .info h3{font-size:1.05rem}
+ .lesson .calculation-links a{min-height:37px;font-size:.85rem;padding-inline:9px}
+ .lesson .picture{align-self:start;margin-top:5px}
+ .lesson:has(.calculation-links) .info{display:contents}
+ .lesson:has(.calculation-links){grid-template-rows:auto auto auto auto auto;row-gap:0}
+ .lesson:has(.calculation-links) .picture{grid-row:1/4;align-self:center;margin-top:0}
+ .lesson .calculation-links{grid-column:1/-1;gap:6px;margin:11px 0 9px}
+ .lesson .calculation-links .go-book{margin-left:auto}
+ .lesson .actions .watch,.lesson .actions .sheets{font-size:.88rem}
+ .lesson .actions .older{font-size:.83rem}
+ .info h3{line-height:1.42}
+ .actions{gap:6px}
+ .topic-line small{font-size:.79rem}
+}
+@media(max-width:640px){
+ #textbook li{grid-template-columns:1fr 1fr 1.2fr}
+ #matches li,#textbook li{padding-block:13px;gap:9px 7px}
+ #matches li>a:first-child,#textbook li>a:first-child{gap:5px}
+ .results{font-size:.9rem;margin:0 0 10px;flex-wrap:wrap;gap:0 10px}
+ #reset{font-size:.855rem}
+ .match-heading a{font-size:.84rem}
+ #practice-all{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+ #practice-all .all-units,#practice-all .all-ex{font-size:.96rem;padding:10px 6px;justify-content:center;gap:5px;text-align:center}
+ #practice-all>div{margin:0}
+ #practice-all .all-units b,#practice-all .all-ex b,#practice-all .ico{display:none}
+ #practice-all small{font-size:.81rem}
+ #practice-all .all-ex small span{display:none}
+ #practice-all .all-ex em{display:inline}
+ #practice-all>div a{flex-direction:column;gap:0;font-size:.86rem;min-height:44px}
+ #practice-all>div span{font-size:.8rem}
+}
+@media(max-width:455px){
+ #practice-all .all-units small span{display:none}
+ .find-box input::placeholder{font-size:.85rem}
+}
+@media(max-width:364px){
+ .lesson .calculation-links a{padding-inline:6px;font-size:.81rem}
+ .topic-line{flex-wrap:wrap}
+ .topic-line small{display:none}
+ .lesson .actions a.older .ico,.lesson .actions .sheets .ico{display:none}
+ .finder h2{position:absolute;clip-path:inset(50%)}
+ .find-box{grid-column:1/-1}
+ .match-heading h2{font-size:.94rem}
+ .results{gap:3px}
+}
+@media(max-width:900px) and (min-height:530px){
+ .search-head{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+ .library .topics{margin-top:12px}
+ .library :is(.topic,.lesson,.guide-hit,a,button){scroll-margin-top:72px}
+}
+@media(max-width:700px){
+ .lesson .info :is(h3,p){word-break:auto-phrase}
+}

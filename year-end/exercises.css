@@ -1,5 +1,5 @@
 /* 問題別教材の共通ナビゲーション */
-#practice-all,.all-ex,#practice-all>div,#practice-all>div a,.group-jump,.group-jump a,.match-heading,#matches li,#matches li>a{display:flex;align-items:center}
+#practice-all,.all-ex,#practice-all>div,#practice-all>div a,.group-jump,.group-jump a,.match-heading,:is(#matches,#textbook) li,:is(#matches,#textbook) li>a{display:flex;align-items:center}
 #practice-all{gap:clamp(14px,3vw,40px);margin-block:20px 5px;border-block:1px solid #d7e4df;padding:14px 0;scroll-margin-top:12px}
 #practice-all+.last-view[hidden]+.library{margin-top:30px}
 #practice-all a,.group-jump a,.match-heading a{font-weight:700;line-height:1.5;border-radius:8px}
@@ -11,20 +11,20 @@
 #practice-all>div a{flex:1;gap:9px;color:var(--green);min-height:47px;justify-content:center}
 #practice-all>div span{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);font-weight:600}
 #practice-all .i-next{width:15px}
-#practice-all>div a:hover,.group-jump a:hover,#matches a:not(:first-child):hover{background:var(--mint)}
+#practice-all>div a:hover,.group-jump a:hover,:is(#matches,#textbook) a:not(:first-child):hover{background:var(--mint)}
 .group-jump{justify-content:space-between;gap:10px;padding:11px 9px;background:#f1f7f4;color:var(--green)}
 .group-jump a{padding:6px 9px;gap:9px;font-size:.94rem}
 .match-heading{justify-content:space-between;gap:10px;border-bottom:2px solid var(--green);padding:3px 0 12px}
 .match-heading h2{font-size:1.13rem}
 .match-heading a{font-size:.92rem;color:var(--green)}
-#matches{margin:6px 0 28px}
-#matches ul{display:block}
-#matches li{gap:9px;border-bottom:1px solid var(--line);padding-block:9px}
-#matches li>a:first-child{flex:1;min-width:0;display:grid;gap:2px;font-weight:700}
-#matches li>a:first-child:hover,#matches .match-heading a:hover{text-decoration:underline;text-underline-offset:4px}
-#matches small{font-size:.85rem;color:var(--muted);font-weight:550}
-#matches li>a:not(:first-child){color:var(--green);padding:9px 12px;font-size:.94rem;line-height:1.55;border-radius:8px;font-weight:650}
-#matches li>a:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(#matches,#textbook){margin:6px 0 28px}
+:is(#matches,#textbook) ul{display:block}
+:is(#matches,#textbook) li{gap:9px;border-bottom:1px solid var(--line);padding-block:9px}
+:is(#matches,#textbook) li>a:first-child{flex:1;min-width:0;display:grid;gap:2px;font-weight:700}
+:is(#matches,#textbook) li>a:first-child:hover,:is(#matches,#textbook) .match-heading a:hover{text-decoration:underline;text-underline-offset:4px}
+:is(#matches,#textbook) small{font-size:.85rem;color:var(--muted);font-weight:550}
+:is(#matches,#textbook) li>a:not(:first-child){color:var(--green);padding:9px 12px;font-size:.94rem;line-height:1.55;border-radius:8px;font-weight:650}
+:is(#matches,#textbook) li>a:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
 .problem-library{--wrap:1110px}
 .problem-library .class-head .wrap{min-height:62px}
 .problem-intro{padding:28px 0 23px}
@@ -163,9 +163,9 @@
  #practice-all .i-next{display:none}
  .group-jump{font-size:.88rem;flex-wrap:wrap;gap:1px 9px;padding:5px 0}
  .group-jump a{font-size:.88rem;min-height:38px;padding:4px 7px;gap:6px}
- #matches li{display:grid;grid-template-columns:1fr 1fr;gap:7px}
- #matches li>a:first-child{grid-column:1/-1}
- #matches li>a:not(:first-child){background:var(--soft);justify-content:center;padding:9px 4px}
+ :is(#matches,#textbook) li{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ :is(#matches,#textbook) li>a:first-child{grid-column:1/-1}
+ :is(#matches,#textbook) li>a:not(:first-child){background:var(--soft);justify-content:center;padding:9px 4px}
  .match-heading h2{font-size:1rem}
  .match-heading a{font-size:.85rem}
 }
@@ -183,3 +183,15 @@
 }
 @media(max-height:510px){#find{position:static}}
 @media print{#find,.return-library,#resume-problem,.read-slide,.group-jump,.return-row,.prior,.problem-actions{display:none}}
+
+#find button,.matching button{min-height:40px}
+.problem-label b,.g-heading h2{word-break:auto-phrase}
+@media(max-width:700px){
+ .group-filters a{min-height:48px}
+ .group-filters a span{font-size:.84rem}
+ .problem-actions .movie-link,.problem-actions .slide-link,.all-slides a{min-height:44px}
+ .problem-label b{font-size:1.055rem}
+ .problem-label small{font-size:.875rem}
+ .problem-group .problem{scroll-margin-top:135px}
+ .group-jump a{min-height:44px}
+}

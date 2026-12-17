@@ -10,8 +10,68 @@
   const movie = document.querySelector('.to-movie');
   const desk = document.querySelector('#desk');
   const expand = document.querySelector('#expand');
-  const reader = document.querySelector('.read-slide');
+  const portrait = matchMedia('(max-width:760px) and (orientation:portrait)');
   const allQuestions = movie?.dataset.source?.includes('exercises.html');
+  let reader = document.querySelector('.read-slide');
+  const practice=!!reader;
+  if (!reader && desk) {
+    reader=document.createElement('details');
+    reader.className='read-slide';
+    reader.append(document.createElement('summary'),document.createElement('div'));
+    desk.after(reader);
+  }
+  if(reader){
+    reader.querySelector('summary').textContent=practice?'問題と式を文字で読む':'スライドの文字を読む';
+    reader.open=practice&&portrait.matches;
+  }
+  const retry=document.createElement('button');
+  retry.className='retry-image';
+  retry.hidden=true;
+  retry.type='button';
+  retry.textContent='画像を再読み込み';
+  retry.addEventListener('click',()=>{
+    const img=pages[current].querySelector('img');
+    img.src=img.src;
+    loadImage(img);
+  });
+  controls.after(retry);
+  function loadImage(img){
+    retry.hidden=true;
+    img.loading='eager';
+    img.fetchPriority='high';
+    if(img.complete&&img.naturalWidth){img.removeAttribute('aria-busy');return}
+    img.setAttribute('aria-busy','true');
+    const done=()=>{
+      img.removeAttribute('aria-busy');
+      if(!img.naturalWidth && !pages[current].hidden && pages[current].contains(img))retry.hidden=false;
+    };
+    if(img.complete)done();
+    else if(img.decode)img.decode().then(done,done);
+    else {img.onload=img.onerror=()=>{img.onload=img.onerror=null;done()}}
+  }
+  function syncReader(frame){
+    const img=frame.querySelector('img');
+    loadImage(img);
+    const upcoming=pages[current+1]?.querySelector('img');
+    if(upcoming){upcoming.fetchPriority='low';upcoming.loading='eager'}
+    if(!reader)return;
+    const directory=frame.querySelector('.touch-index');
+    if(directory&&portrait.matches)directory.open=true;
+    reader.hidden=!!directory||!img.alt||(practice&&current<2);
+    const lines=img.alt.split('。').filter(Boolean);
+    reader.querySelector('div').replaceChildren(...lines.map((line,i)=>{
+      const p=document.createElement('p');
+      p.textContent=line;
+      if(!i&&practice&&line.includes('　')){
+        const parts=line.split('　');
+        const tag=document.createElement('strong');
+        tag.textContent=parts.shift();
+        p.replaceChildren(tag,parts.join('　'));
+      }else if(i>0 && /[＝=≈≒]/.test(line))p.className='equation';
+      else if(practice&&i===lines.length-1&&i>1)p.className='hint-line';
+      return p;
+    }));
+  }
 
   function showPage(index, updateAddress) {
     current = Math.min(Math.max(index, 0), pages.length - 1);
@@ -28,15 +88,9 @@
       const indexLink = document.querySelector('.question-deck .viewer-links a');
       if (indexLink) indexLink.href = lesson ? '../exercises.html#' + lesson : movie.dataset.source;
     }
-    if (reader) {
-      reader.hidden = current < 2;
-      const text=pages[current].querySelector('img').alt;
-      const list=text.split('。').filter(Boolean);
-      reader.querySelector('div').replaceChildren(...list.map(s=>{
-         const row = document.createElement('p'); row.textContent = s; return row;
-      }));
-      const nextImage=pages[current+1]?.querySelector('img');
-      if(nextImage)nextImage.loading='eager';
+    syncReader(pages[current]);
+    if(updateAddress && desk && !desk.matches('.wide,:fullscreen') && desk.getBoundingClientRect().top<-8){
+      desk.scrollIntoView({block:'start'});
     }
     if (updateAddress) history.replaceState(null, '', '#slide-' + (current + 1));
   }
@@ -50,9 +104,12 @@
   window.addEventListener('hashchange', readAddress);
   document.addEventListener('keydown', event => {
     if (event.target.closest('select,input,textarea') || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (!['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key)) return;
     event.preventDefault();
-    showPage(current + (event.key === 'ArrowRight' ? 1 : -1), true);
+    showPage(event.key==='Home'?0:event.key==='End'?pages.length-1:current+(['ArrowRight','PageDown'].includes(event.key)?1:-1),true);
+  });
+  window.addEventListener('beforeprint',()=>{
+    pages.forEach(page=>page.querySelector('img').loading='eager');
   });
   readAddress();
   controls.hidden = false;

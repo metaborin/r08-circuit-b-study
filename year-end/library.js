@@ -17,10 +17,10 @@
   }
   const texts = rows.map(keywords);
   function filter() {
-    const query = input.value.trim().normalize('NFKC').replace(/(\d{3})\s*ページ/g,'p$1')
+    const query = input.value.trim().normalize('NFKC').replace(/(例題|問|単元)\s+(\d)/g,'$1$2').replace(/(\d{3})\s*ページ/g,'p$1')
       .replace(/p\s*\.?\s*(\d{3})/gi,'p$1');
     const terms = query.split(/[\s　、,]+/).filter(Boolean).map(normalize);
-    const searching = terms.length !== 0;
+    const searching = terms.some(Boolean);
     let n = 0;
     rows.forEach((row,i) => {
       const general = row.dataset.id === 'unit-0' || row.dataset.id === 'unit-summary';
@@ -33,7 +33,9 @@
       row.hidden = !show;
       if (show) n++;
     });
-    n += window.exerciseSearch?.home(input.value)||0;
+    const matches=window.Textbook.home(input.value);
+    n += matches+(window.exerciseSearch?.home(input.value)||0);
+    $('.library').classList.toggle('filtering',searching);
     $('.guide-hit').hidden = rows[0].hidden;
     sections.forEach(s => {s.hidden = !s.querySelector('.lesson:not([hidden])')});
     results.hidden = !searching;
@@ -54,14 +56,26 @@
       else a.removeAttribute('aria-current');
     }
   }
-  function clear() { input.value = ''; filter() }
-  input.addEventListener('input', filter);
+  function clear() { input.value = ''; filter(); remember() }
+  const initial=new URLSearchParams(location.search).get('q');
+  input.value=history.state?.studySearch ?? initial ?? input.value;
+  function remember(){
+    try{history.replaceState({...history.state,studySearch:input.value},'')}catch{}
+  }
+  input.addEventListener('input',()=>{filter();remember()});
   $('#reset').addEventListener('click',()=>{clear();input.focus()});
+  input.addEventListener('input',()=>{
+    const box=$('.library');
+    const y=box.getBoundingClientRect().top;
+    if(y<-36 || innerWidth<=900 && input.value && y>64)box.scrollIntoView();
+  });
   input.addEventListener('keydown', event => {
     if (event.key === 'Escape') clear();
     if (event.key === 'Enter' && !event.isComposing) {
       const visible = rows.filter(row => !row.hidden);
-      if (visible.length === 1) visible[0].querySelector('.watch').focus();
+      const direct=$('#textbook li a') || $('#matches li a');
+      if(direct) direct.focus();
+      else if (visible.length === 1) visible[0].querySelector('.watch').focus();
       else input.blur();
     }
   });
