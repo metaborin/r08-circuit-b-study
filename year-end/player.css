@@ -7,7 +7,7 @@
 .back:hover,.lesson-links a:hover,.lesson-links button:hover,#change a:hover,.privacy button:hover{text-decoration:underline;text-underline-offset:4px}
 .heading{margin:21px 0 20px;gap:15px;justify-content:space-between}
 #meta{font-weight:650;color:var(--green);font-size:.93rem;line-height:1.6}
-h1{font-size:clamp(1.4rem,2vw,1.92rem);letter-spacing:.01em;line-height:1.45;font-weight:750}
+h1{font-size:clamp(1.4rem,2vw,1.92rem);letter-spacing:.01em;line-height:1.45;font-weight:750;text-wrap:balance}
 #versions{padding:4px;background:var(--soft);border-radius:11px;gap:2px;flex-shrink:0}
 #versions a{padding:8px 15px;gap:8px;border-radius:8px;font-weight:700;line-height:1.5;color:var(--muted);font-size:.945rem}
 #versions time{font-size:.9rem;font-weight:500}

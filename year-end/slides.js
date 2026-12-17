@@ -10,6 +10,8 @@
   const movie = document.querySelector('.to-movie');
   const desk = document.querySelector('#desk');
   const expand = document.querySelector('#expand');
+  const reader = document.querySelector('.read-slide');
+  const allQuestions = movie?.dataset.source?.includes('exercises.html');
 
   function showPage(index, updateAddress) {
     current = Math.min(Math.max(index, 0), pages.length - 1);
@@ -19,9 +21,22 @@
     next.disabled = current === pages.length - 1;
     status.textContent = (current + 1) + '枚目、全' + pages.length + '枚';
     if (movie) {
-      const at = pages[current].dataset.at;
-      movie.href = movie.dataset.source + (at ? '&t=' + at : '');
-      movie.querySelector('span').textContent = at ? 'この問題の動画を見る' : '解説動画を見る';
+      const {at,lesson} = pages[current].dataset;
+      const source = lesson ? '../player.html?lesson=' + lesson : movie.dataset.source;
+      movie.href = source + (Number(at) > 0 ? '&t=' + at : '');
+      movie.querySelector('span').textContent = lesson ? (Number(at)>0 ? 'この場面から動画を見る' : 'この問題の動画を見る') : allQuestions ? '問題別の動画を選ぶ' : at ? 'この問題の動画を見る' : '解説動画を見る';
+      const indexLink = document.querySelector('.question-deck .viewer-links a');
+      if (indexLink) indexLink.href = lesson ? '../exercises.html#' + lesson : movie.dataset.source;
+    }
+    if (reader) {
+      reader.hidden = current < 2;
+      const text=pages[current].querySelector('img').alt;
+      const list=text.split('。').filter(Boolean);
+      reader.querySelector('div').replaceChildren(...list.map(s=>{
+         const row = document.createElement('p'); row.textContent = s; return row;
+      }));
+      const nextImage=pages[current+1]?.querySelector('img');
+      if(nextImage)nextImage.loading='eager';
     }
     if (updateAddress) history.replaceState(null, '', '#slide-' + (current + 1));
   }

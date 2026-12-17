@@ -33,6 +33,7 @@
       row.hidden = !show;
       if (show) n++;
     });
+    n += window.exerciseSearch?.home(input.value)||0;
     $('.guide-hit').hidden = rows[0].hidden;
     sections.forEach(s => {s.hidden = !s.querySelector('.lesson:not([hidden])')});
     results.hidden = !searching;
@@ -80,6 +81,13 @@
     const last=$('#last');
     last.hidden=true;
     try {
+      const exercise=window.exerciseSearch?.previous();
+      if(exercise){
+        last.href='year-end/'+exercise.href;
+        last.querySelector('b').textContent=exercise.label;
+        last.querySelector('time').textContent=exercise.time;
+        last.hidden=false;return;
+      }
       const item = JSON.parse(localStorage.getItem('circuit-b:last'));
       const row = rows.find(r=>r.dataset.id === item?.id);
       const link = row?.querySelector(item.old ? '.older' : '.watch');

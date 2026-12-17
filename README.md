@@ -9,12 +9,21 @@
 
 ## 学年末版の使い方
 
-新版15本と旧版14本を[授業用プレーヤー](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=unit-0)で再生できます。旧版のMP4は従来どおり `year-end/videos/` に置いています。新版のMP4と字幕ファイルは `year-end/lessons/` にあります。
+[節末・章末問題の一覧](https://metaborin.github.io/r08-circuit-b-study/year-end/exercises.html)から、全45問の解説動画とスライドを問題ごとに開けます。教科書の番号やページでも検索できます。
+
+| 範囲 | 問題別の解説動画 | 授業スライド |
+| --- | --- | --- |
+| 第2節　p.143 | [13問](https://metaborin.github.io/r08-circuit-b-study/year-end/exercises.html#s2) | [30枚](https://metaborin.github.io/r08-circuit-b-study/year-end/slides/ex2.html) |
+| 第3節　p.158〜159 | [8問](https://metaborin.github.io/r08-circuit-b-study/year-end/exercises.html#s3) | [28枚](https://metaborin.github.io/r08-circuit-b-study/year-end/slides/ex3.html) |
+| 第4節　p.185〜186 | [6問](https://metaborin.github.io/r08-circuit-b-study/year-end/exercises.html#s4) | [26枚](https://metaborin.github.io/r08-circuit-b-study/year-end/slides/ex4.html) |
+| 第4章 章末　p.186〜188 | [18問](https://metaborin.github.io/r08-circuit-b-study/year-end/exercises.html#c) | [72枚](https://metaborin.github.io/r08-circuit-b-study/year-end/slides/ex-chapter.html) |
+
+問題別の45本に加えて、単元別の授業・まとめなど15本と旧版14本を[授業用プレーヤー](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=unit-0)で再生できます。旧版のMP4は `year-end/videos/`、新版と問題別解説のMP4・字幕は `year-end/lessons/` にあります。
 
 - 教材一覧で単元名、ページ番号、問題番号を検索できます。単元3は[回転原理の本編](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=unit-3)と[例題3・問7の計算編](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=torque)に分かれています。
 - 目次で場面を選ぶと、その位置から再生します。新版の「発問」から選ぶと、問いを読み終えた画面で止まります。「解説へ」を押すと解答が始まります。
 - 連続再生が初期設定です。新版は発問のあと、旧版は目次の区切りで自動停止する設定を選べます。スペースキーで再生・停止、左右キーで5秒移動、Fキーで全画面を切り替えます。
-- 授業スライドは12組、全230枚です。左右キーでページを送り、対応する設問では「この問題の動画を見る」で解説へ移動できます。各組のPowerPointも保存できます。
+- 問題別の4組156枚と、従来の授業スライド12組230枚を掲載しています。左右キーでページを送り、問題別のスライドからは対応する動画の場面に移動できます。各組のPowerPointも保存できます。
 - 再生位置と設定はその端末のブラウザ内に保存します。「再生記録を消す」で再生位置を削除できます。
 
 新版の音声は VOICEVOX:四国めたん、VOICEVOX:ずんだもん です。
