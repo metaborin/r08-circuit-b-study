@@ -7,7 +7,17 @@
 | 学年末テスト | 第4章「磁気」第2〜4節と章末問題、p.132〜188 | [学年末の範囲と教材](https://metaborin.github.io/r08-circuit-b-study/) |
 | 2学期期末テスト | コンデンサ・静電気と第4章第1節「電流と磁界」 | [前回の範囲・指定問題](https://metaborin.github.io/r08-circuit-b-study/second-term.html#scope) |
 
-学年末の動画13本はサイト内のMP4で再生できます。授業スライド8本はブラウザでページを送って読めます。各スライドにはPowerPoint原本のダウンロードリンクがあります。
+## 学年末版の使い方
+
+新版15本と旧版14本を[授業用プレーヤー](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=unit-0)で再生できます。旧版のMP4は従来どおり `year-end/videos/` に置いています。新版のMP4と字幕ファイルは `year-end/lessons/` にあります。
+
+- 教材一覧で単元名、ページ番号、問題番号を検索できます。単元3は[回転原理の本編](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=unit-3)と[例題3・問7の計算編](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=torque)に分かれています。
+- 目次で場面を選ぶと、その位置から再生します。新版の「発問」から選ぶと、問いを読み終えた画面で止まります。「解説へ」を押すと解答が始まります。
+- 連続再生が初期設定です。新版は発問のあと、旧版は目次の区切りで自動停止する設定を選べます。スペースキーで再生・停止、左右キーで5秒移動、Fキーで全画面を切り替えます。
+- 授業スライドは12組、全230枚です。左右キーでページを送り、対応する設問では「この問題の動画を見る」で解説へ移動できます。各組のPowerPointも保存できます。
+- 再生位置と設定はその端末のブラウザ内に保存します。「再生記録を消す」で再生位置を削除できます。
+
+新版の音声は VOICEVOX:四国めたん、VOICEVOX:ずんだもん です。
 
 ## 2学期期末版の使い方
 

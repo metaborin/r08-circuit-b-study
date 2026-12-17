@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#076757">
+  <title>授業用プレーヤー｜電気回路B 学習室</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="class.css?v=1217a">
+  <link rel="stylesheet" href="player.css?v=1217a">
+  <script defer src="catalog.js?v=1217a"></script>
+  <script defer src="player.js?v=1217a"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#screen">動画へ移動</a>
+<header class="class-head"><div class="wrap">
+  <div class="player-brand"><a class="class-brand" href="../index.html"><img alt="" src="../assets/favicon.svg" width="37" height="37"><span>電気回路B</span><b>学習室</b></a><span>授業用プレーヤー</span></div>
+  <a class="back" id="back" href="../index.html#year-end-materials"><svg class="ico i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教材一覧に戻る</a>
+</div></header>
+<main class="wrap" id="player" hidden>
+ <div class="heading">
+  <div><p id="meta"></p><h1 id="lessonTitle"></h1></div>
+  <nav id="versions" aria-label="動画の切り替え"></nav>
+ </div>
+ <div class="layout">
+   <div class="watch-area">
+    <section id="screen" aria-label="動画の再生" tabindex="-1">
+      <div id="stage">
+         <video id="movie" playsinline preload="metadata" controls></video>
+         <button type="button" id="bigPlay" aria-label="動画を再生"><svg class="ico i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M6 3.8c0-.8.9-1.3 1.6-.9l13 8.2a1.1 1.1 0 0 1 0 1.8l-13 8.2a1 1 0 0 1-1.6-.9Z" stroke="none" fill="currentColor"/></svg></button>
+         <div class="video-error" hidden id="videoError" role="alert">
+          <p>動画を読み込めませんでした。</p><button type="button" id="retry">再読み込み</button><a class="direct" href="lessons/unit-0.mp4">MP4を開く</a>
+         </div>
+      </div>
+      <div id="transport">
+        <div class="seek-line"><input type="range" aria-label="再生位置" min="0" max="1" step="0.05" value="0" id="seek"><div id="markers" aria-hidden="true"></div></div>
+        <div class="control-row">
+          <button type="button" id="play" aria-label="再生" title="再生（スペース）"><svg class="ico i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M6 3.8c0-.8.9-1.3 1.6-.9l13 8.2a1.1 1.1 0 0 1 0 1.8l-13 8.2a1 1 0 0 1-1.6-.9Z" stroke="none" fill="currentColor"/></svg><svg class="ico i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none"/></svg><span>再生</span></button>
+          <button type="button" id="replay" aria-label="10秒戻る" title="10秒戻る"><svg class="ico i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M6 3 2 7l4 4M3 7h10a8 8 0 0 1 0 16" transform="translate(0 -2)"/><path d="M3 14l2-1v6m7-6c-3 0-3 6 0 6 3 0 3-6 0-6Z"/></svg></button>
+          <button type="button" id="forward" aria-label="10秒進む" title="10秒進む"><svg class="ico i-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M6 3 2 7l4 4M3 7h10a8 8 0 0 1 0 16" transform="translate(24 -2) scale(-1 1)"/><path d="M8 14l2-1v6m7-6c-3 0-3 6 0 6 3 0 3-6 0-6Z"/></svg></button>
+          <div class="times"><time id="now">0:00</time> / <time id="duration">0:00</time></div>
+          <button type="button" id="mute" aria-label="消音" title="消音"><svg class="ico i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 9q3 3 0 6M19 5q7 7 0 14"/></svg><svg class="ico i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM17 10l5 5M17 15l5-5"/></svg></button>
+          <select id="speed" aria-label="再生速度" title="再生速度">
+           <option value="0.5">0.5倍</option><option value="0.75">0.75倍</option>
+           <option value="1" selected>標準</option><option value="1.25">1.25倍</option>
+           <option value="1.5">1.5倍</option><option value="1.75">1.75倍</option><option value="2">2倍</option>
+          </select>
+          <button type="button" id="full" title="全画面（F）" aria-label="全画面"><svg class="ico i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><svg class="ico i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
+        </div>
+      </div>
+      <div class="class-tools">
+        <label class="switch"><input type="checkbox" id="auto"><span id="autoLabel">発問のあとで自動停止</span></label>
+        <span class="hint">スペースで再生・停止　左右キーで5秒移動</span>
+        <div id="hold" hidden><span role="status">考える時間です</span><button type="button" id="cont"><svg class="ico i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M6 3.8c0-.8.9-1.3 1.6-.9l13 8.2a1.1 1.1 0 0 1 0 1.8l-13 8.2a1 1 0 0 1-1.6-.9Z" stroke="none" fill="currentColor"/></svg>解説へ</button></div>
+      </div>
+    </section>
+   </div>
+   <aside id="index" aria-label="場面を選択">
+     <div class="mode" role="group" aria-label="一覧の切り替え">
+       <button type="button" id="toc" aria-pressed="true" aria-controls="chapters"><svg class="ico i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>目次 <span></span></button>
+       <button type="button" id="questions" aria-pressed="false" aria-controls="jump">発問 <span></span></button>
+     </div>
+     <div class="index-list">
+        <div id="chapters"></div>
+        <div id="jump" hidden><p>選んだ発問のあとで一時停止します。</p></div>
+     </div>
+     <p id="indexHint"></p>
+   </aside>
+ </div>
+ <div class="lesson-links">
+   <a id="slides" hidden href="slides/unit-1.html"><svg class="ico i-slides" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M3 3h18M4 3v13h16V3M8 21l4-5 4 5M8 8h8M8 11h4"/></svg><span>授業スライド</span></a>
+   <a class="direct" href="lessons/unit-0.mp4" target="_blank" rel="noopener"><svg class="ico i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M6 3.8c0-.8.9-1.3 1.6-.9l13 8.2a1.1 1.1 0 0 1 0 1.8l-13 8.2a1 1 0 0 1-1.6-.9Z" stroke="none" fill="currentColor"/></svg>MP4を開く</a>
+   <button id="copy" type="button"><svg class="ico i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M7.8 11l-3.4 3.4a4 4 0 1 0 5.6 5.6l3.4-3.4M16.2 13l3.4-3.4A4 4 0 1 0 14 4l-3.4 3.4"/></svg>この場面のリンク</button>
+   <span role="status" id="copyMessage"></span><input id="copyText" aria-label="現在の場面のURL" readonly hidden>
+ </div>
+ <section class="more" aria-label="関連する教材">
+   <div id="studyLink" hidden></div>
+   <details id="transcript">
+     <summary>動画の字幕を読む</summary>
+     <p class="intro">時刻を選ぶと、その発言から再生できます。<a id="vtt" href="lessons/unit-0.vtt" download>字幕ファイル（VTT）</a></p>
+     <div id="utterances" tabindex="0" aria-label="字幕の一覧"></div>
+   </details>
+ </section>
+ <nav id="change" aria-label="別の動画に移動">
+   <a id="previous" href="../index.html"><svg class="ico i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>前の動画</span></a>
+   <select aria-label="授業動画を選ぶ" id="chooser"></select>
+   <a id="next" href="../index.html"><span>次の動画</span><svg class="ico i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+ </nav>
+ <p class="privacy">再生位置と設定はこのブラウザに保存されます。<button id="forget" type="button">再生記録を消す</button><span id="forgot" role="status"></span></p>
+</main>
+<div id="fallback" class="wrap"><h1>授業動画を直接見る</h1>
+ <p>プレーヤーを利用できない場合は、各動画を直接開けます。</p><ul><li>学年末テストの範囲　<a href="lessons/unit-0.mp4">新版</a>　<a href="videos/unit-0.mp4">旧版</a></li><li>磁束と磁束密度　<a href="lessons/unit-1.mp4">新版</a>　<a href="videos/unit-1.mp4">旧版</a></li><li>導体に働く電磁力　<a href="lessons/unit-2.mp4">新版</a>　<a href="videos/unit-2.mp4">旧版</a></li><li>モーターの回転原理とトルク　<a href="lessons/unit-3.mp4">新版</a>　<a href="videos/unit-3.mp4">旧版</a></li><li>例題3・問7　トルクの計算　<a href="lessons/torque.mp4">新版</a></li><li>第2節の節末問題　<a href="lessons/end2.mp4">新版</a>　<a href="videos/end2.mp4">旧版</a></li><li>磁気回路と電気回路　<a href="lessons/unit-4.mp4">新版</a>　<a href="videos/unit-4.mp4">旧版</a></li><li>鉄心の磁気抵抗と磁束　<a href="lessons/unit-5.mp4">新版</a>　<a href="videos/unit-5.mp4">旧版</a></li><li>第3節の節末問題　<a href="lessons/end3.mp4">新版</a>　<a href="videos/end3.mp4">旧版</a></li><li>電磁誘導と誘導起電力　<a href="lessons/unit-6.mp4">新版</a>　<a href="videos/unit-6.mp4">旧版</a></li><li>動く導体と発電機　<a href="lessons/unit-7.mp4">新版</a>　<a href="videos/unit-7.mp4">旧版</a></li><li>自己誘導とインダクタンス　<a href="lessons/unit-8.mp4">新版</a>　<a href="videos/unit-8.mp4">旧版</a></li><li>相互誘導とコイルのエネルギー　<a href="lessons/unit-9.mp4">新版</a>　<a href="videos/unit-9.mp4">旧版</a></li><li>単元1〜9の総まとめ　<a href="lessons/unit-summary.mp4">新版</a>　<a href="videos/unit-summary.mp4">旧版</a></li><li>章末問題で総復習　<a href="lessons/review.mp4">新版</a>　<a href="videos/review.mp4">旧版</a></li></ul>
+</div>
+<footer class="class-foot"><div class="wrap"><p>令和8年度　電気回路B 学習室<br><span>音声　VOICEVOX:四国めたん・VOICEVOX:ずんだもん</span></p>
+ <a href="#top"><svg class="ico i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>ページ上部へ</a></div></footer>
+</body></html>
