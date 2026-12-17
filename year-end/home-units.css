@@ -32,3 +32,21 @@
  .also-units,.problem-intro .return-library{font-size:.73rem}
 }
 @media print{.also-units{display:none}}
+
+.lesson .calculation-links{gap:5px 6px;margin-top:7px}
+.lesson .calculation-links a{font-size:.84rem;min-height:33px;border:1px solid transparent;padding:5px 10px;line-height:1.4}
+.lesson .calculation-links a.go-book{color:var(--deep);border-color:#aacbc3;background:white;gap:1px;padding-right:6px}
+.lesson .calculation-links .go-book:hover{background:var(--mint)}
+@media(max-width:1090px){
+ .lesson .actions .sheets{gap:3px;font-size:.85rem}
+ .lesson .actions .sheets span{font-size:.8rem}
+}
+@media(max-width:700px){
+ .lesson .calculation-links{gap:5px}
+ .lesson .calculation-links a{font-size:.8rem;padding:6px 8px}
+}
+@media(max-width:420px){
+ .lesson .calculation-links a{font-size:.78rem;min-height:33px;padding:5px 6px}
+ .lesson .calculation-links .ico{width:.84em}
+ .lesson .actions .sheets{font-size:.81rem}
+}

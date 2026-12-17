@@ -1,47 +1,66 @@
 (() => {
   'use strict';
-  const sections = [...document.querySelectorAll('.division')];
-  const entries = [...document.querySelectorAll('article.unit')];
-  const navs = [...document.querySelectorAll('.tools nav a')];
-  const input = document.getElementById('q');
-  const reset = document.getElementById('reset');
-  const result = document.getElementById('result');
-  const normalize = s => s.normalize('NFKC').toLowerCase()
+  const sections=[...document.querySelectorAll('.division')];
+  const entries=[...document.querySelectorAll('article.unit')];
+  const navs=[...document.querySelectorAll('.tools nav a')];
+  const input=document.getElementById('q'),reset=document.getElementById('reset'),result=document.getElementById('result');
+  const normalize=s=>s.normalize('NFKC').toLowerCase()
     .replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))
-    .replace(/モータ(?!ー)/g,'モーター').replace(/([問元節題])\s+(\d)/g,'$1$2')
-    .replace(/p\s*\.?\s*(?=\d{3}\b)/g,'').replace(/\s+/g,' ').trim();
-  const sources = entries.map(row=>normalize(row.dataset.find));
-  function filter() {
-    const search=normalize(input.value);
-    const terms=search.split(' ').filter(Boolean);
-    let n=0;
+    .replace(/モータ(?!ー)/g,'モーター').replace(/\b(p)\s*\.?\s*(\d{3})/g,' $2 ')
+    .replace(/第\s*(\d+)\s*節/g,' 第$1節 ').replace(/([問元題])\s+(\d)/g,'$1$2')
+    .replace(/(例題|問|単元)(\d+)/g,' $1$2 ').replace(/[・、,]/g,' ').replace(/\s+/g,' ').trim();
+  const sources=entries.map(row=>normalize(row.dataset.find));
+  const indexes=entries.map(row=>{
+    const details=row.querySelector('details.problems'),buttons=[...details.querySelectorAll('a')];
+    const sec='第'+row.closest('section').id.slice(1)+'節';
+    const id=row.querySelector('.numbers b').textContent;
+    const numbers=buttons.map(a=>a.querySelector('b').textContent);
+    const pages=buttons.map(a=>a.querySelector('small').textContent.slice(2));
+    return {details,buttons,numbers,pages,texts:buttons.map(a=>normalize([sec,id,...[...a.children].slice(0,4).map(c=>c.textContent),a.dataset.text].join(' ')))};
+  });
+  const test=(field,term)=>/^(?:問|例題|単元|節末問題)?[0-9]+$/.test(term)
+    ?new RegExp('(?:^|[^0-9])'+term+'(?![0-9])').test(field):field.includes(term);
+  function filter(){
+    const search=normalize(input.value),terms=search.split(' ').filter(Boolean);
+    const focus=terms.some(t=>/^(?:問|例題)\d+$|^\d{3}$|^補充$|^発展$|^授業$/.test(t));
+    const exact=terms.some(t=>/^(?:問|例題)\d+$/.test(t));
+    let n=0,shown=0;
     entries.forEach((row,i)=>{
-      const hit=terms.every(term=>{
-        const field=sources[i];
-        if (/^(?:問|例題|単元|節末問題)?[0-9]+$/.test(term)) {
-          const re=new RegExp('(?:^|[^0-9])'+term+'(?![0-9])');
-          return re.test(field);
-        }
-        return field.includes(term);
-      });
+      const {details,buttons,texts,numbers,pages}=indexes[i];
+      const ok=texts.map((field,j)=>terms.every(t=>/^(?:問|例題)\d+$/.test(t)?numbers[j]===t:/^\d{3}$/.test(t)?pages[j]===t:test(field,t)));
+      const found=ok.filter(Boolean).length;
+      const hit=(exact?found>0:terms.every(t=>test(sources[i],t))||found>0);
       row.hidden=!hit;if(hit)n++;
+      const showing=search&&hit&&found>0&&(focus||found<buttons.length);
+      details.open=!!showing;
+      row.classList.toggle('matching',!!showing);
+      details.querySelector('summary').textContent=showing?'該当する例題・問（'+found+'題）':'問題番号と内容を見る（全'+buttons.length+'題）';
+      buttons.forEach((a,j)=>{a.hidden=showing&&!ok[j]});
+      if(showing)shown+=found;
     });
     sections.forEach(section=>section.hidden=!section.querySelector('.unit:not([hidden])'));
     result.hidden=!search;
-    result.querySelector('p').textContent=n?n+'単元が見つかりました。':'該当する単元がありません。検索語を変えてみてください。';
+    result.querySelector('p').textContent=n?(shown?n+'単元で'+shown+'題が見つかりました。':n+'単元が見つかりました。'):'該当する単元がありません。検索語を変えてみてください。';
   }
   function mark(){
     const target=document.getElementById(location.hash.slice(1));
     const active=target?.closest('.division')?.id||'top';
-    for (const a of navs){
+    for(const a of navs){
       if(a.hash==='#'+active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     }
   }
   function clear(){input.value='';filter()}
   input.addEventListener('input',filter);
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Escape')clear();
+    if(e.key==='Enter'&&!e.isComposing){
+       const matches=document.querySelectorAll('.unit:not([hidden]) details[open] a:not([hidden])');
+       if(matches.length===1)matches[0].focus();
+    }
+  });
   for(const a of navs)a.addEventListener('click',clear);
   window.addEventListener('hashchange',mark);
-  window.addEventListener('pageshow',()=>{filter();mark()});
+  window.addEventListener('pageshow',e=>{if(!e.persisted)filter();mark()});
   reset.addEventListener('click',()=>{clear();input.focus()});
   input.parentElement.hidden=false;
   filter();mark();

@@ -27,12 +27,20 @@
     next.disabled=current===pages.length;
     status.textContent=current+'枚目、全'+pages.length+'枚。'+page.querySelector('h2').textContent;
     const {lesson,at}=page.dataset;
-    movie.href=page.querySelector('footer a:last-of-type')?.href||'../player.html?lesson='+lesson;
+    movie.href=page.querySelector('footer a[href*="player.html?"]')?.href||'../player.html?lesson='+lesson;
     movie.querySelector('span').textContent=current<=2?'動画を見る':lesson==='unit-summary'?'確認動画を見る':'この場面の動画';
     movie.title=(lesson==='torque'?'計算編':lesson==='unit-summary'?'総まとめ':lesson.startsWith('s')?'節末問題':'授業動画')+'　'+Math.floor(at/60)+'分'+Math.floor(at%60)+'秒から';
+    if(page.hasAttribute('data-related')){
+      movie.querySelector('span').textContent='関連動画';
+      movie.title='関連する考え方を動画で復習';
+    }else if(page.classList.contains('directory')){
+      movie.querySelector('span').textContent='本編の動画';
+      movie.title='この単元の本編を見る';
+    }
     if (write) history.replaceState(null,'','#page-'+current);
     if (focus) desk.focus({preventScroll:true});
     if (scroll&&!full()) {
+      if (portrait.matches&&desk.getBoundingClientRect().top < 0) {desk.scrollIntoView({block:'start',behavior:'instant'});return}
       const bounds=desk.getBoundingClientRect();
       if (bounds.top<0 || (!portrait.matches && bounds.bottom>innerHeight)) {
         desk.scrollIntoView({block:'start',behavior:'instant'});

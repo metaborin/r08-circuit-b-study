@@ -173,3 +173,75 @@ body:has(#desk.wide){overflow:hidden}
  #desk .paper,#desk .paper[hidden]{display:grid!important;break-inside:avoid;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  #desk .paper:last-child{break-after:auto}
 }
+
+/* 教科書の問題を授業のスライド内で選ぶ */
+.cover-jumps{width:96%;font-size:2.12cqw}
+.cover-jumps a,.cover-jumps strong{display:flex;align-items:center;color:var(--accent)}
+.cover-jumps a{justify-content:space-between;border-top:1px solid color-mix(in srgb,var(--accent) 26%,white);line-height:1.5;min-height:5.65cqw;padding-right:.6cqw;gap:.4em}
+.cover-jumps a:first-child{color:#102f47}
+.cover-jumps a:last-child{border-bottom:1px solid color-mix(in srgb,var(--accent) 26%,white)}
+.cover-jumps a:hover,.cover-jumps a:focus-visible,.text-questions a:hover,.text-questions a:focus-visible{text-decoration:underline;text-underline-offset:.22em;background:#ffffff94}
+.cover-jumps strong{white-space:nowrap;font-size:.93em}
+.cover-jumps .ico{margin-left:.32em;width:1em;height:1em}
+.cover-copy>div>b{font-size:2.04cqw}
+.cover-copy .torque-index{gap:.12cqw}
+.cover-copy .torque-index p{margin-bottom:.25cqw}
+.cover-copy .torque-index a{font-size:2.01cqw;padding:.60cqw .4cqw .60cqw 0}
+.cover-copy .torque-index a:last-child{font-size:1.9cqw;color:var(--accent)}
+.paper.directory{grid-template-rows:4cqw 6.4cqw 37.8cqw 4.6cqw}
+.text-questions{display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:3.3cqw;padding:1cqw 0 0;list-style:none;align-self:center;width:100%;height:min(100%,calc(var(--rows)*7.8cqw))}
+.text-questions li{border-top:1px solid #dce5e7;min-width:0}
+.text-questions a{display:grid;align-items:center;grid-template-columns:12% 16% 17% 48% 7%;font-size:2.15cqw;line-height:1.36;height:100%;padding:0 1cqw;letter-spacing:0;gap:0}
+.text-questions.columns a{grid-template-columns:12% 16% 18% 46% 8%;font-size:1.76cqw;padding-inline:.12cqw}
+.text-questions a:hover,.text-questions a:focus-visible{background:var(--wash)}
+.text-questions em{font-style:normal;font-size:.88em;color:var(--accent)}
+.text-questions a[data-kind="補充"] em{color:#5c348f}
+.text-questions a[data-kind="発展"] em{color:#963c0a}
+.text-questions small{color:#425c6e;font-size:.86em;font-variant-numeric:tabular-nums}
+.text-questions strong{text-align:right;color:var(--accent);font-size:.94em}
+.paper footer a+a{margin:0;color:var(--accent)}
+.paper footer a:last-of-type:not(:first-child),.paper footer .open-book{margin-left:auto;color:var(--accent)}
+.paper footer a:nth-child(3):not(:last-of-type){color:var(--muted)}
+.book-top{font-weight:760}
+#desk:not(.wide):not(:fullscreen) .directory .topline{display:flex}
+@media screen and (max-width:720px) and (orientation:portrait){
+ #desk:not(.wide):not(:fullscreen) .cover-jumps{width:100%;font-size:clamp(.81rem,3.52vw,1.01rem)}
+ #desk:not(.wide):not(:fullscreen) .cover-jumps a{min-height:48px;padding:8px 0;gap:5px}
+ #desk:not(.wide):not(:fullscreen) .cover-copy>div>b{font-size:.92rem}
+ #desk:not(.wide):not(:fullscreen) .text-questions{display:flex;flex-direction:column;height:auto;width:100%;padding:0}
+ #desk:not(.wide):not(:fullscreen) .text-questions a{font-size:.94rem;display:grid;grid-template-columns:3.2rem 1fr 2.7rem;grid-template-areas:"kind book target" "code subject target";padding:9px 0 10px;gap:4px .65rem;line-height:1.5}
+ #desk:not(.wide):not(:fullscreen) .text-questions em{grid-area:kind}
+ #desk:not(.wide):not(:fullscreen) .text-questions small{grid-area:book}
+ #desk:not(.wide):not(:fullscreen) .text-questions b{grid-area:code;white-space:nowrap;font-size:.91rem}
+ #desk:not(.wide):not(:fullscreen) .text-questions span{grid-area:subject}
+ #desk:not(.wide):not(:fullscreen) .text-questions strong{grid-area:target}
+ #desk:not(.wide):not(:fullscreen) .text-questions strong::after{content:" ›"}
+ #desk:not(.wide):not(:fullscreen) .paper.toc footer,#desk:not(.wide):not(:fullscreen) .paper.directory footer{display:flex;font-size:.91rem;min-height:40px;gap:5px}
+ #desk:not(.wide):not(:fullscreen) .paper:is(.toc,.directory) footer span{display:none}
+ #desk:not(.wide):not(:fullscreen) .paper.toc footer .open-book{margin-left:0}
+}
+@media print{
+ .text-questions{height:100%}
+}
+
+.pager .num-needed{color:var(--accent);white-space:nowrap}
+.pager select{max-width:min(35%,21rem)}
+.pager>*,.subnav .book-top{white-space:nowrap}
+@media(max-width:720px){
+ .pager{gap:4px;padding-inline:6px}
+ .pager .num-needed{font-size:.84rem;padding:4px 5px}
+ .pager select{flex:1;min-width:0;padding:4px 1px}
+ .pager a.contents{padding-inline:4px}
+ .pager button{min-width:35px;padding:3px}
+}
+@media(max-width:390px){
+ .pager{gap:3px;padding-inline:4px}
+ .pager button{min-width:32px}
+ .pager a.contents,.pager .num-needed{font-size:.8rem;padding-inline:2px}
+ .pager select{font-size:.8rem}
+ #desk:not(.wide):not(:fullscreen) .topline p{min-width:0;word-break:normal;overflow-wrap:anywhere;line-height:1.7;white-space:normal}
+ #desk:not(.wide):not(:fullscreen) .paper .topline{font-size:.76rem}
+}
+@media screen and (max-height:560px) and (orientation:landscape){
+ #desk:is(:fullscreen,.wide) .pager{gap:5px}
+}
