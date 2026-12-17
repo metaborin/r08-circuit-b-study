@@ -7,6 +7,15 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../class.css?v=1217a">
 <link rel="stylesheet" href="../unit-view.css?v=1217u1">
+<style>
+html.opening .stack,html.opening .to-movie,html.opening .subnav,html.opening .more,html.opening .howto{display:none!important}
+html.opening #desk{display:grid;place-items:center;min-height:17rem;aspect-ratio:16/9}
+html.opening #desk::before{content:"スライドを開いています…";color:#425c6e}
+</style>
+<script>
+document.documentElement.classList.add('opening');
+document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.remove('opening'),{once:true});
+</script>
 <script src="../unit-view.js?v=1217u1" defer></script>
 </head>
 <body id="top" style="--accent:#00685D;--wash:#E5F5F1">
