@@ -105,7 +105,11 @@
       const item = JSON.parse(localStorage.getItem('circuit-b:last'));
       const row = rows.find(r=>r.dataset.id === item?.id);
       const link = row?.querySelector(item.old ? '.older' : '.watch');
-      if (!link || !Number.isFinite(item.time) || item.time<4 || item.time>86400) return;
+      if (!link || !Number.isFinite(item.time) || item.time<4) return;
+      const record=item.old?row.dataset.oldMedia:row.dataset.media;
+      const duration=Number(item.old?row.dataset.oldSeconds:row.dataset.seconds);
+      const changed=(item.old?['unit-0','end2','review']:['end2','end3','review','unit-6']).includes(item.id);
+      if (item.time>=duration-1 || (item.media?item.media!==record:changed)) return;
       last.href = link.href + '&t=' + Math.floor(item.time);
       last.querySelector('b').textContent = (item.old ? '旧版　' : '') + row.querySelector('h3').textContent;
       last.querySelector('time').textContent = Math.floor(item.time/60) + ':' + String(Math.floor(item.time%60)).padStart(2,'0');

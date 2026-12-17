@@ -8,7 +8,10 @@
  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const param=new URLSearchParams(location.search);
  const key=param.get('lesson')||'unit-0', lesson=list.find(l=>l.id===key);
- if (!lesson) return;
+ if (!lesson) {
+   location.replace(/^(?:s[234]-|c-)/.test(key)?'exercises.html':'../index.html#year-end-materials');
+   return;
+ }
  const exercise=practice.includes(lesson);
  const group=exercise ? window.PRACTICE.groups[lesson.group] : null;
  const old=param.get('version')==='old' && !!lesson.old;
@@ -19,7 +22,8 @@
  const get=k=>{try{return localStorage.getItem('circuit-b:'+k)}catch{return null}};
  const put=(k,x)=>{try{localStorage.setItem('circuit-b:'+k,x)}catch{}};
  const remove=k=>{try{localStorage.removeItem('circuit-b:'+k)}catch{}};
- const atStart=clamp(Number(param.get('t'))||0,0,dur-.3);
+ const offset=Number(param.get('t'))||0;
+ const atStart=offset>=dur?0:clamp(offset,0,dur-.3);
  const legacyStops=rec.ch.slice(1).map(([start,name])=>[start,name,start,start]);
  const pauses=old ? legacyStops : stops;
  const entry=exercise?'問題別解説':old?'旧版':'新版';
@@ -44,14 +48,14 @@
    version(lesson,'問題別解説');
    const nav=document.createElement('a');
    nav.href='exercises.html#'+lesson.group;
-   nav.textContent=lesson.group==='c'?'章末の全18問':group.heading.split('　')[0]+'の全'+group.ids.length+'問';
+   nav.textContent=lesson.group==='c'?'章末の指定4問':group.heading.split('　')[0]+'の指定'+group.ids.length+'問';
    el('versions').append(nav);
  } else if(id==='unit-3'||id==='torque'){
    version(lookup('unit-3'),'本編'); version(lookup('torque'),'計算編'); version(lookup('unit-3'),'旧版',true);
  } else {
    version(lesson,'新版'); if(lesson.old)version(lesson,'旧版',true);
  }
- const timeline=!old&&lesson.slideTimes;
+ const timeline=!old&&(lesson.slideTimes||lesson.sheetTimes?.map(([t,p])=>[t,lesson.slides,p]));
  let activeSlide=-1;
  function showCurrentSlide(t) {
    if(!timeline)return;
@@ -63,8 +67,14 @@
    if(!deck){
      a.href='units.html';label.textContent='全9単元のスライド';a.title='単元別スライド';return;
    }
+   if(lesson.sheetTimes){
+     a.href='slides/'+deck+'.html?v=1218plan1#slide-'+page;
+     label.textContent='スライド '+page+' / '+lesson.pages;
+     a.title=lesson.title+'　'+page+'枚目';
+     return;
+   }
    const unit=lookup(deck);
-   a.href='slides/'+deck+'.html?v=1217book1#page-'+page;
+   a.href='slides/'+deck+'.html?v=1218plan1#page-'+page;
    label.textContent=id==='unit-summary'?unit.tag+'の確認問題 '+page+' / '+unit.pages:'スライド '+page+' / '+unit.pages;
    a.title=unit.title+'　'+page+'枚目';
  }
@@ -110,13 +120,17 @@
     for(const [text,href] of links){const a=document.createElement('a');a.href=href;a.textContent=text;related.append(a)}
  }
  if (id==='unit-3'||id==='torque')recommend('p.137の問題を開く',[
-    ['例題3','slides/unit-3.html?v=1217book1#page-19'],['問7','slides/unit-3.html?v=1217book1#page-22'],
+    ['例題3','slides/unit-3.html?v=1218plan1#page-19'],['問7','slides/unit-3.html?v=1218plan1#page-22'],
     ...(id==='unit-3'?[['計算編の動画',pathFor(lookup('torque'))]]:[['回転原理の動画',pathFor(lookup('unit-3'))]])
  ]);
  if(id==='unit-summary')recommend('もう一度復習する',Array.from({length:9},(_,i)=>['単元'+(i+1),pathFor(lookup('unit-'+(i+1)),old)]));
+ if(id==='final')recommend('第10回の教材',[
+   ['確認テストを開く','check.html'],['問題を選ぶ','slides/plan-final.html#slide-2'],
+   ['PowerPointを保存','slides/plan-final/slides.pptx']
+ ]);
  if(id==='review')recommend('指定問題のスライド',[
-   ['A2 問1（1）','slides/chapter4.html#slide-12'],['A4 問1','slides/chapter4.html#slide-27'],
-   ['A4 問2','slides/chapter4.html#slide-29'],['B4 問3','slides/chapter4.html#slide-37']
+   ['A2 問1（1）','slides/plan-chapter.html#slide-3'],['A4 問1','slides/plan-chapter.html#slide-5'],
+   ['A4 問2','slides/plan-chapter.html#slide-7'],['B4 問3','slides/plan-chapter.html#slide-10']
  ]);
  if(exercise){
    const url='slides/'+lesson.slides;
@@ -124,36 +138,37 @@
      ['最初のスライド',url+'.html#slide-'+lesson.start],
      ['全'+group.ids.length+'問のPowerPoint',url+'/slides.pptx'],
      ...(group.focus?[['指定問題のまとめ',pathFor(lookup(group.focus))]]:[]),
-     ['全45問の一覧','exercises.html']
+     ['指定9問の一覧','exercises.html']
    ]);
    const ppt=related.querySelector('a[href$=".pptx"]');
    if(ppt)ppt.download=group.download;
  }else{
-   const library={end2:'s2',end3:'s3',review:'c','unit-9':'s4'}[id];
+   const library={end2:'s2',end3:'s3',review:'c'}[id];
    if(library&&window.PRACTICE?.groups[library]){
      const group=window.PRACTICE.groups[library], section=group.heading.replace('　','');
-     const links=[[section+'の全'+group.ids.length+'問','exercises.html#'+library],['全問版スライド','slides/'+group.slug+'.html#slide-2']];
+     const links=[[section+'の指定'+group.ids.length+'問','exercises.html#'+library],['スライドの目次','slides/'+group.slug+'.html#slide-2']];
      if(related.hidden)recommend('問題ごとに復習する',links);
      else for(const [label,target] of links){
        const link=document.createElement('a');link.href=target;link.textContent=label;related.append(link);
      }
    }
  }
- if(lesson.priorPages){
+ if(lesson.bookIndex){
    const sheet='slides/'+lesson.slides;
-   const resources=[[old?'新版のスライド':'スライドの目次',sheet+'.html?v=1217book1#page-2'],
-     ['例題・問 全'+lesson.bookCount+'題',sheet+'.html?v=1217book1#page-'+lesson.bookIndex],
-     ['PowerPointを保存',sheet+'/slides.pptx'],['単元一覧','units.html?v=1217book1#'+lesson.slides]];
+   const resources=[[old?'新版のスライド':'スライドの目次',sheet+'.html?v=1218plan1#page-2'],
+     ['例題・問 全'+lesson.bookCount+'題',sheet+'.html?v=1218plan1#page-'+lesson.bookIndex],
+     ['PowerPointを保存',sheet+'/slides.pptx'],['単元一覧','units.html?v=1218plan1#'+lesson.slides]];
    if(related.hidden)recommend(lesson.tag+'の教材',resources);
    else for(const [title,href] of resources){
      const link=document.createElement('a');link.href=href;link.textContent=title;related.append(link);
    }
    const ppt=related.querySelector('a[href$=".pptx"]');
-   if(ppt){ppt.download=lesson.download;ppt.href+='?v=1217book1'}
+   if(ppt){ppt.download=lesson.download;ppt.href+='?v=1218plan1'}
  }
  el('duration').textContent=fmt(Math.round(dur));seek.max=dur;
  v.setAttribute('aria-label',lesson.title+'の動画、'+entry);
- v.poster='covers/'+(exercise?'ex-':old?'legacy-':'new-')+id+(exercise?'':'-title')+'.webp';
+ for(const a of related.querySelectorAll('a[href$=".pptx"]')) {a.href+='?v=1218plan1';if(!a.download&&lesson.download)a.download=lesson.download}
+ v.poster='covers/'+(exercise?'ex-':old?'legacy-':'new-')+id+(exercise?'':'-title')+'.webp?v=1218plan1';
  let paintCaption=()=>{};
  const hasTranscript=!old;
  el('transcript').hidden=!hasTranscript;
@@ -300,7 +315,7 @@
    const t=v.currentTime;
    if(t>dur-2.2||v.ended){try{const prev=JSON.parse(get('last'));if(prev?.id===id&&prev.old===old)remove('last')}catch{};return}
    if(t<4||(!final&&performance.now()-lastSave<2800))return;
-   put('last',JSON.stringify({id,old,time:Math.floor(t)}));lastSave=performance.now();
+   put('last',JSON.stringify({id,old,media:rec.hash,time:Math.floor(t)}));lastSave=performance.now();
  }
  el('forget').addEventListener('click',()=>{
    remove('last');suppressSave=true;

@@ -3,7 +3,7 @@
  const {lessons,groups}=window.PRACTICE||{};
  if(!lessons?.length)return;
  const byId=new Map(lessons.map(m=>[m.id,m]));
- const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,s=>String.fromCharCode(s.charCodeAt(0)+96)).replace(/[　・().、／\-－−–—〜～]/g,'');
+ const fold=s=>s.replace(/[（(]1[）)]/g,"").normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,s=>String.fromCharCode(s.charCodeAt(0)+96)).replace(/[　・().、／\-－−–—〜～]/g,'');
  const corpus=lessons.map(m=>{
    const [a,b]=m.pg.split('〜').map(Number);
    const part=m.group==='c'?'章末問題 第4章 章末':('第'+m.group[1]+'節 節末問題'+m.index+' 節末問'+m.index+' 問'+m.index);
@@ -21,19 +21,19 @@
    return corpus.filter(({m,keys,plain,a,b})=>tokens.every(t=>{
      if(/^p?\d{3}$/.test(t)){const p=Number(t.slice(-3));return a<=p&&b>=p}
      if(/^[abc]\d問\d$/.test(t))return m.group==='c'&&fold(m.number).replace(/\s/g,'')===t;
-     if(/^問\d{1,2}$/.test(t))return m.group==='c'?m.number.endsWith(t):m.index===Number(t.slice(1));
+     if(/^問\d{1,2}$/.test(t))return m.group==='c'?m.number.split('（')[0].endsWith(t):m.index===Number(t.slice(1));
      if(/^第[234]節$/.test(t))return m.group==='s'+t[1];
      if(/^第4章$/.test(t))return true;
-     if(/^\d{1,2}$/.test(t))return m.group==='c'?m.number.endsWith('問'+Number(t)):m.index===Number(t);
+     if(/^\d{1,2}$/.test(t))return m.group==='c'?m.number.split('（')[0].endsWith('問'+Number(t)):m.index===Number(t);
      return keys.includes(t)||plain.includes(t);
    })).map(it=>it.m);
  }
  const duration=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
  const previous=()=>{
    try{
-     const {id,time}=JSON.parse(localStorage.getItem('circuit-b:last'));
+     const {id,time,media}=JSON.parse(localStorage.getItem('circuit-b:last'));
      const m=byId.get(id);
-     if(m&&Number.isFinite(time)&&time>=4&&time<m.len-1){
+     if(m&&(media?media===m.hash:id!=='c-a2-1')&&Number.isFinite(time)&&time>=4&&time<m.len-1){
        return {href:'player.html?lesson='+m.id+'&t='+Math.floor(time),label:m.tag+'　'+m.title,time:duration(Math.floor(time))};
      }
    }catch{}

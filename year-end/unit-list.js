@@ -14,7 +14,7 @@
     ?new RegExp('(?:^|[^0-9])'+term+'(?![0-9])').test(field):field.includes(term);
   function filter(){
     const search=normalize(input.value),terms=search.split(' ').filter(Boolean);
-    const focus=terms.some(t=>/^(?:問|例題)\d+$|^\d{3}$|^補充$|^発展$|^授業$/.test(t));
+    const focus=terms.some(t=>/^(?:問|例題)\d+$|^\d{3}$|^授業$/.test(t));
     const exact=terms.some(t=>/^(?:問|例題)\d+$/.test(t));
     const hits=new Set(window.Textbook.find(input.value).map(r=>'unit-'+r.unit+'#page-'+r.slide));
     const grouped=location.hash==='#problems' && initial===input.value;

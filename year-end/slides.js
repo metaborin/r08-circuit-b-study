@@ -86,7 +86,7 @@
       movie.href = source + (Number(at) > 0 ? '&t=' + at : '');
       movie.querySelector('span').textContent = lesson ? (Number(at)>0 ? 'この場面から動画を見る' : 'この問題の動画を見る') : allQuestions ? '問題別の動画を選ぶ' : at ? 'この問題の動画を見る' : '解説動画を見る';
       const indexLink = document.querySelector('.question-deck .viewer-links a');
-      if (indexLink) indexLink.href = lesson ? '../exercises.html#' + lesson : movie.dataset.source;
+      if (indexLink) indexLink.href = movie.dataset.source.includes('lesson=final') ? '../check.html'+(lesson?'#q'+pages[current].dataset.exercise:'') : lesson ? '../exercises.html#' + lesson : movie.dataset.source;
     }
     syncReader(pages[current]);
     if(updateAddress && desk && !desk.matches('.wide,:fullscreen') && desk.getBoundingClientRect().top<-8){

@@ -195,3 +195,14 @@
  .problem-group .problem{scroll-margin-top:135px}
  .group-jump a{min-height:44px}
 }
+
+#c .problem-no{flex-basis:106px}
+#c .problem-no .subpart{white-space:nowrap}
+@media (max-width:740px){
+ #c .problem-no{min-width:5.2em;flex-basis:5.2em}
+}
+@media (max-width:500px){
+ #c .problem-no{min-width:4.4em;flex-basis:4.4em}
+ #c .problem-no .subpart{display:block}
+}
+.viewer-meta{overflow-wrap:normal;text-wrap:balance}
