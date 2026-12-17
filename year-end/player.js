@@ -51,10 +51,42 @@
  } else {
    version(lesson,'新版'); if(lesson.old)version(lesson,'旧版',true);
  }
+ const timeline=!old&&lesson.slideTimes;
+ let activeSlide=-1;
+ function showCurrentSlide(t) {
+   if(!timeline)return;
+   const index=timeline.findLastIndex(([time])=>time<=t+.015);
+   if(index<0||activeSlide===index)return;
+   activeSlide=index;
+   const [,deck,page]=timeline[index], a=el('slides'), label=a.querySelector('span');
+   a.hidden=false;
+   if(!deck){
+     a.href='units.html';label.textContent='全9単元のスライド';a.title='単元別スライド';return;
+   }
+   const unit=lookup(deck);
+   a.href='slides/'+deck+'.html#page-'+page;
+   label.textContent=id==='unit-summary'?unit.tag+'の確認問題 '+page+' / '+unit.pages:'スライド '+page+' / '+unit.pages;
+   a.title=unit.title+'　'+page+'枚目';
+ }
  if(lesson.slides){
    const a=el('slides');
    a.href='slides/'+lesson.slides+'.html'+(exercise?'#slide-'+lesson.start:'');
    a.querySelector('span').textContent=exercise?'この場面のスライド':'授業スライド '+lesson.pages+'枚';a.hidden=false;
+ }
+ if(old&&lesson.priorPages){
+    const slides=el('slides');
+    slides.href='slides/'+lesson.slides+'-previous.html';
+    slides.querySelector('span').textContent='旧版スライド '+lesson.priorPages+'枚';
+ }
+ if(lesson.priorPages||id==='unit-summary'){
+   const compact=matchMedia('(max-width:920px)');
+   const links=document.querySelector('.lesson-links'),layout=document.querySelector('.layout');
+   const placeLinks=()=>{
+     if(compact.matches)layout.querySelector('.watch-area').append(links);
+     else layout.after(links);
+   };
+   placeLinks();
+   compact.addEventListener('change',placeLinks);
  }
  document.querySelectorAll('.direct').forEach(a=>a.href=file);
  if(id==='torque')area.classList.add('calc');
@@ -78,7 +110,7 @@
     for(const [text,href] of links){const a=document.createElement('a');a.href=href;a.textContent=text;related.append(a)}
  }
  if (id==='unit-3'||id==='torque')recommend('p.137の問題を開く',[
-    ['例題3','slides/unit-3.html#slide-3'],['問7','slides/unit-3.html#slide-5'],
+    ['例題3','slides/unit-3.html#page-19'],['問7','slides/unit-3.html#page-22'],
     ...(id==='unit-3'?[['計算編の動画',pathFor(lookup('torque'))]]:[['回転原理の動画',pathFor(lookup('unit-3'))]])
  ]);
  if(id==='unit-summary')recommend('もう一度復習する',Array.from({length:9},(_,i)=>['単元'+(i+1),pathFor(lookup('unit-'+(i+1)),old)]));
@@ -106,6 +138,17 @@
        const link=document.createElement('a');link.href=target;link.textContent=label;related.append(link);
      }
    }
+ }
+ if(lesson.priorPages){
+   const sheet='slides/'+lesson.slides;
+   const resources=[[old?'新版のスライド':'スライドの目次',sheet+'.html#page-2'],
+     ['PowerPointを保存',sheet+'/slides.pptx'],['単元一覧','units.html#'+lesson.slides]];
+   if(related.hidden)recommend(lesson.tag+'の教材',resources);
+   else for(const [title,href] of resources){
+     const link=document.createElement('a');link.href=href;link.textContent=title;related.append(link);
+   }
+   const ppt=related.querySelector('a[href$=".pptx"]');
+   if(ppt)ppt.download=lesson.download;
  }
  el('duration').textContent=fmt(Math.round(dur));seek.max=dur;
  v.setAttribute('aria-label',lesson.title+'の動画、'+entry);
@@ -164,6 +207,7 @@
     qBtns.push(b);mark(at,true);
  });
  function updateIndex(t){
+   showCurrentSlide(t);
    const a=rec.ch.findLastIndex(c=>c[0]<=t+.015);
    if(a!==lastChapter){
      chapterBtns[lastChapter]?.removeAttribute('aria-current'); lastChapter=a;

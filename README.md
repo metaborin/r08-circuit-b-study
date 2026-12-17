@@ -9,6 +9,13 @@
 
 ## 学年末版の使い方
 
+[単元別スライド](https://metaborin.github.io/r08-circuit-b-study/year-end/units.html)で、単元1〜9の授業スライド全179枚を開けます。各単元の目次や、例題・問の番号から見たい内容を選べます。「全9冊のPowerPointを保存」で、発表者ノートを含む9冊をZIP形式でダウンロードできます。
+
+- スライドの「動画で確認」は、授業用プレーヤーの対応する場面を開きます。新版の各単元の動画と総まとめ動画からも、再生中の場面に対応するスライドへ移れます。
+- [単元3の回転原理](https://metaborin.github.io/r08-circuit-b-study/year-end/slides/unit-3.html)と計算編は1冊です。[例題3](https://metaborin.github.io/r08-circuit-b-study/year-end/slides/unit-3.html#page-19)は19枚目、[問7](https://metaborin.github.io/r08-circuit-b-study/year-end/slides/unit-3.html#page-22)は22枚目から始まります。
+- 左右キー、左右のスワイプ、ページ選択で移動できます。F キーで全画面にし、Esc キーで戻ります。授業動画の再生にはインターネット接続が必要です。
+- 以前のスライド9冊82枚は各単元の「旧版」から開けます。旧版のPowerPointも保存できます。
+
 [節末・章末問題の一覧](https://metaborin.github.io/r08-circuit-b-study/year-end/exercises.html)から、全45問の解説動画とスライドを問題ごとに開けます。教科書の番号やページでも検索できます。
 
 | 範囲 | 問題別の解説動画 | 授業スライド |
@@ -23,7 +30,7 @@
 - 教材一覧で単元名、ページ番号、問題番号を検索できます。単元3は[回転原理の本編](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=unit-3)と[例題3・問7の計算編](https://metaborin.github.io/r08-circuit-b-study/year-end/player.html?lesson=torque)に分かれています。
 - 目次で場面を選ぶと、その位置から再生します。新版の「発問」から選ぶと、問いを読み終えた画面で止まります。「解説へ」を押すと解答が始まります。
 - 連続再生が初期設定です。新版は発問のあと、旧版は目次の区切りで自動停止する設定を選べます。スペースキーで再生・停止、左右キーで5秒移動、Fキーで全画面を切り替えます。
-- 問題別の4組156枚と、従来の授業スライド12組230枚を掲載しています。左右キーでページを送り、問題別のスライドからは対応する動画の場面に移動できます。各組のPowerPointも保存できます。
+- 単元別の新版9冊179枚に加え、問題別の4冊156枚、従来の授業スライド12冊230枚を掲載しています。いずれもPowerPointを保存できます。
 - 再生位置と設定はその端末のブラウザ内に保存します。「再生記録を消す」で再生位置を削除できます。
 
 新版の音声は VOICEVOX:四国めたん、VOICEVOX:ずんだもん です。
